@@ -4,6 +4,7 @@ extends SceneTree
 ##     godot --headless -s tests/smoke_test.gd
 
 var failures := 0
+var changer
 
 
 func _initialize() -> void:
@@ -11,50 +12,105 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var changer = root.get_node("SceneChanger")
+	changer = root.get_node("SceneChanger")
+	var tod = root.get_node("TimeOfDay")
 
-	change_scene_to_file("res://scenes/areas/garden.tscn")
+	# --- rooftop garden (isometric) ---
+	change_scene_to_file("res://scenes/areas/rooftop_garden.tscn")
 	await _frames(5)
-	_check(current_scene.name == "ApartmentGarden", "starts in the garden")
+	_check(current_scene.name == "RooftopGarden", "starts in the rooftop garden")
+	var garden = current_scene
+	_check(garden.section == Vector2i(0, 0), "camera starts on the first section")
 
-	# Hold "right" for a while: the witch should actually move.
-	var start_x: float = _player().position.x
-	Input.action_press("move_right")
+	var start: Vector2 = _player().position
+	Input.action_press("move_down")
 	await _frames(30)
-	Input.action_release("move_right")
-	_check(_player().position.x > start_x + 10, "walking right moves the witch")
-	_check(_player().is_on_floor(), "the witch stands on the ground")
+	Input.action_release("move_down")
+	_check(_player().position.y > start.y + 10, "walking down moves the witch in the garden")
 
-	# Walk off the right edge -> street, arriving on its left side.
-	await _walk_to_edge(330.0, changer)
-	_check(current_scene.name == "CityStreet", "garden right edge leads to the street")
-	_check(abs(_player().position.x - 16) < 2, "arrive at the street's Left spawn")
+	# Put her inside another section: the camera should slide there.
+	_player().global_position = garden.section_center(Vector2i(2, 1))
+	await _frames(60)
+	_check(garden.section == Vector2i(2, 1), "garden switches to the section the witch walks into")
+	_check(garden.camera.global_position.distance_to(garden.section_center(Vector2i(2, 1))) < 2,
+		"camera slid to the new section")
 
-	# Door into the arena (needs the interact key).
-	_player().position.x = 170
+	# The roof edge stops her walking off the building.
+	_player().global_position = garden.section_center(Vector2i(3, 3))
 	await _frames(5)
-	await _press_interact(changer)
+	Input.action_press("move_down")
+	await _frames(120)
+	Input.action_release("move_down")
+	_check(_player().global_position.y < 640, "roof edge stops the witch")
+
+	# Time of day: the tint and backdrop change.
+	tod.set_time(tod.NIGHT)
+	await _frames(2)
+	_check(garden.get_node("World").modulate == tod.TINTS[tod.NIGHT], "night tints the garden")
+	_check(garden.get_node("Backdrop/Holder/Sky").texture.resource_path.ends_with("backdrop_night.png"),
+		"night swaps the sky picture")
+	tod.set_time(tod.MORNING)
+
+	# Stairwell door -> apartment.
+	_player().global_position = garden.get_node("SpawnPoints/Door").global_position
+	await _frames(3)
+	await _press_interact()
+	_check(current_scene.name == "Apartment", "garden door leads down to the apartment")
+
+	# --- side-scrolling areas ---
+	_player().global_position = Vector2(24, 150)
+	await _frames(3)
+	await _press_interact()
+	_check(current_scene.name == "CityStreet", "apartment front door leads to the street")
+	_check(_near(_player(), Vector2(146, 150)), "arrive at the street's apartment door")
+
+	_player().global_position = Vector2(301, 150)
+	await _frames(3)
+	await _press_interact()
 	_check(current_scene.name == "BossArena", "street door leads to the arena")
-
-	# And back out again.
 	await _frames(5)
-	await _press_interact(changer)
+	await _press_interact()
 	_check(current_scene.name == "CityStreet", "arena door leads back to the street")
-	_check(abs(_player().position.x - 170) < 2, "arrive at the street's ArenaDoor spawn")
 
-	# Street right edge -> park, park left edge -> street.
-	await _walk_to_edge(330.0, changer)
-	_check(current_scene.name == "CityPark", "street right edge leads to the park")
-	await _walk_to_edge(-10.0, changer)
-	_check(current_scene.name == "CityStreet", "park left edge leads back to the street")
-	_check(abs(_player().position.x - 304) < 2, "arrive at the street's Right spawn")
+	_player().global_position = Vector2(520, 150)
+	await _frames(3)
+	await _press_interact()
+	_check(current_scene.name == "MushroomSewer", "manhole leads down to the sewer")
+	await _frames(3)
+	await _press_interact()
+	_check(current_scene.name == "CityStreet", "sewer ladder leads back up")
+
+	await _walk_to(Vector2(-10, 150))
+	_check(current_scene.name == "OvergrownLane", "street left edge leads to the overgrown lane")
+	await _walk_to(Vector2(490, 150))
+	_check(current_scene.name == "CityStreet", "overgrown lane leads back to the street")
+
+	await _walk_to(Vector2(650, 150))
+	_check(current_scene.name == "FireEscapeAlley", "street right edge leads to the alley")
+
+	# Climb the first flight of stairs by walking right.
+	Input.action_press("move_right")
+	await _frames(150)
+	Input.action_release("move_right")
+	_check(_player().position.y < 470 and _player().is_on_floor(), "the witch can walk up the fire escape")
+
+	await _walk_to(Vector2(-10, 90))
+	_check(current_scene.name == "Rooftops", "alley top leads to the rooftops")
+	await _walk_to(Vector2(-10, 120))
+	_check(current_scene.name == "FireEscapeAlley", "rooftops lead back to the alley")
+	await _walk_to(Vector2(330, 510))
+	_check(current_scene.name == "FactoryEdge", "alley right edge leads to the factory")
 
 	print("\n%s (%d failed)" % ["ALL GOOD" if failures == 0 else "PROBLEMS FOUND", failures])
 	quit(1 if failures > 0 else 0)
 
 
-func _player() -> CharacterBody2D:
-	return current_scene.get_node("Player")
+func _player() -> Node2D:
+	return get_first_node_in_group("player")
+
+
+func _near(node: Node2D, pos: Vector2) -> bool:
+	return node.global_position.distance_to(pos) < 3
 
 
 func _frames(count: int) -> void:
@@ -62,15 +118,15 @@ func _frames(count: int) -> void:
 		await physics_frame
 
 
-func _walk_to_edge(x: float, changer) -> void:
-	_player().position.x = x
+func _walk_to(pos: Vector2) -> void:
+	_player().global_position = pos
 	await _frames(3)
 	while changer.is_changing:
 		await process_frame
 	await _frames(3)
 
 
-func _press_interact(changer) -> void:
+func _press_interact() -> void:
 	Input.action_press("interact")
 	await process_frame
 	await process_frame

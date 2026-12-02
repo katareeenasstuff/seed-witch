@@ -7,6 +7,7 @@
 size = Vector2(10, 20)
 
 [node name="Player" type="CharacterBody2D"]
+floor_snap_length = 6.0
 script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -18,3 +19,9 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -10)
 shape = SubResource("body_shape")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+editor_description = "Follows the witch. The area script sets its limits from the area's size."
+position = Vector2(0, -20)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0

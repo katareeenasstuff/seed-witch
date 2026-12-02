@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://art/rooftop/props/shed.png" id="1_shed"]
+
+[node name="Shed" type="StaticBody2D"]
+editor_description = "The origin (cross) is the middle of the footprint on the floor; that is what y-sorting uses."
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_shed")
+centered = false
+offset = Vector2(-34, -58)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -14.72, 29.44, 0, 0, 14.72, -29.44, 0)
