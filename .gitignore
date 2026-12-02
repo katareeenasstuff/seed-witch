@@ -1,0 +1,13 @@
+# Godot's cache folder. It is rebuilt automatically when you open the project.
+.godot/
+
+# Exported games (builds). Keep these out of git.
+/builds/
+*.exe
+*.pck
+*.x86_64
+*.app
+
+# OS junk
+.DS_Store
+Thumbs.db

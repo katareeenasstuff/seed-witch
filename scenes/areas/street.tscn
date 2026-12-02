@@ -1,0 +1,153 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/area.gd" id="1_area"]
+[ext_resource type="Script" path="res://scripts/scene_exit.gd" id="2_exit"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(400, 30)
+
+[sub_resource type="RectangleShape2D" id="edge_shape"]
+size = Vector2(8, 400)
+
+[sub_resource type="RectangleShape2D" id="door_shape"]
+size = Vector2(16, 28)
+
+[node name="CityStreet" type="Node2D"]
+editor_description = "Middle area. The dark door leads to the placeholder boss arena."
+script = ExtResource("1_area")
+area_name = "City Street"
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.431, 0.471, 0.627, 1)
+
+[node name="Decor" type="Node2D" parent="."]
+editor_description = "Placeholder scenery. Swap these ColorRects for Sprite2D nodes with your own art."
+
+[node name="Shape1" type="ColorRect" parent="Decor"]
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 90.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.275, 0.235, 0.353, 1)
+
+[node name="Shape2" type="ColorRect" parent="Decor"]
+offset_left = 110.0
+offset_top = 30.0
+offset_right = 230.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.353, 0.275, 0.314, 1)
+
+[node name="Shape3" type="ColorRect" parent="Decor"]
+offset_left = 250.0
+offset_top = 60.0
+offset_right = 315.0
+offset_bottom = 150.0
+mouse_filter = 2
+color = Color(0.235, 0.275, 0.353, 1)
+
+[node name="Shape4" type="ColorRect" parent="Decor"]
+offset_left = 130.0
+offset_top = 50.0
+offset_right = 150.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.941, 0.863, 0.471, 1)
+
+[node name="Shape5" type="ColorRect" parent="Decor"]
+offset_left = 190.0
+offset_top = 50.0
+offset_right = 210.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.941, 0.863, 0.471, 1)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(160, 165)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="Look" type="ColorRect" parent="Ground"]
+offset_left = -160.0
+offset_top = -15.0
+offset_right = 160.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0.314, 0.314, 0.353, 1)
+
+[node name="LeftExit" type="Area2D" parent="."]
+position = Vector2(-4, 90)
+script = ExtResource("2_exit")
+target_scene = "res://scenes/areas/garden.tscn"
+target_spawn = "Right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftExit"]
+shape = SubResource("edge_shape")
+
+[node name="RightExit" type="Area2D" parent="."]
+position = Vector2(324, 90)
+script = ExtResource("2_exit")
+target_scene = "res://scenes/areas/park.tscn"
+target_spawn = "Left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightExit"]
+shape = SubResource("edge_shape")
+
+[node name="ArenaDoor" type="Area2D" parent="."]
+position = Vector2(170, 150)
+script = ExtResource("2_exit")
+target_scene = "res://scenes/areas/arena.tscn"
+target_spawn = "Door"
+needs_interact = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaDoor"]
+position = Vector2(0, -14)
+shape = SubResource("door_shape")
+
+[node name="Look" type="ColorRect" parent="ArenaDoor"]
+offset_left = -9.0
+offset_top = -30.0
+offset_right = 9.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.157, 0.078, 0.157, 1)
+
+[node name="Prompt" type="Label" parent="ArenaDoor"]
+offset_left = -12.0
+offset_top = -46.0
+offset_right = 12.0
+offset_bottom = -32.0
+theme_override_font_sizes/font_size = 8
+text = "E"
+horizontal_alignment = 1
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+editor_description = "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here."
+
+[node name="Left" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(16, 150)
+
+[node name="Right" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(304, 150)
+
+[node name="ArenaDoor" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(170, 150)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(160, 150)
+
+[node name="AreaLabel" type="Label" parent="."]
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 200.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 8
+text = "Area"
