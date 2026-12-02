@@ -6,14 +6,14 @@ extends SceneTree
 const SHOTS := [
 	# scene, file name, where to put the witch (or null), camera section for the garden
 	["rooftop_garden", "rooftop_garden", null],
-	["apartment", "apartment", Vector2(150, 150)],
-	["street", "street", Vector2(146, 150)],
-	["overgrown", "overgrown", Vector2(240, 112)],
-	["alley", "alley_bottom", Vector2(100, 520)],
-	["alley", "alley_top", Vector2(60, 100)],
-	["rooftops", "rooftops", Vector2(250, 112)],
-	["factory", "factory", Vector2(150, 150)],
-	["sewer", "sewer", Vector2(330, 118)],
+	["apartment", "apartment", Vector2(300, 300)],
+	["street", "street", Vector2(292, 300)],
+	["overgrown", "overgrown", Vector2(480, 224)],
+	["alley", "alley_bottom", Vector2(200, 1040)],
+	["alley", "alley_top", Vector2(120, 200)],
+	["rooftops", "rooftops", Vector2(500, 224)],
+	["factory", "factory", Vector2(300, 300)],
+	["sewer", "sewer", Vector2(660, 236)],
 ]
 
 
@@ -49,7 +49,7 @@ func _run() -> void:
 	var garden = current_scene
 	for s in [Vector2i(1, 1), Vector2i(3, 0), Vector2i(2, 2), Vector2i(3, 3), Vector2i(0, 3)]:
 		var player = garden.player
-		player.global_position = garden.section_center(s) + Vector2(0, 20)
+		player.global_position = garden.section_center(s) + Vector2(0, 40)
 		for i in 50:
 			await process_frame
 		root.get_texture().get_image().save_png("res://screenshots/rooftop_garden_section_%d_%d.png" % [s.x, s.y])

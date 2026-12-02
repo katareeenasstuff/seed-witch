@@ -17,10 +17,10 @@ TimeOfDay="*res://scripts/autoload/time_of_day.gd"
 
 [display]
 
-; The game is drawn at a tiny 320x180 resolution (like a retro console)...
-window/size/viewport_width=320
-window/size/viewport_height=180
-; ...and the window opens 4x bigger so you can actually see it.
+; The game is drawn at 640x360 (pixel art resolution)...
+window/size/viewport_width=640
+window/size/viewport_height=360
+; ...and the window opens 2x bigger so you can actually see it.
 window/size/window_width_override=1280
 window/size/window_height_override=720
 ; "viewport" + "integer" keeps every pixel perfectly square and crisp.

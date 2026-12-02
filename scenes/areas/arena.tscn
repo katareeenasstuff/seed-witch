@@ -5,13 +5,13 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_player"]
 
 [sub_resource type="RectangleShape2D" id="ground_shape"]
-size = Vector2(400, 30)
+size = Vector2(800, 60)
 
 [sub_resource type="RectangleShape2D" id="edge_shape"]
-size = Vector2(8, 400)
+size = Vector2(16, 800)
 
 [sub_resource type="RectangleShape2D" id="door_shape"]
-size = Vector2(16, 28)
+size = Vector2(32, 56)
 
 [node name="BossArena" type="Node2D"]
 editor_description = "Fight arena entered through a door. Walls on both sides; the door goes back to the street."
@@ -21,8 +21,8 @@ area_name = "Boss Arena (placeholder)"
 [node name="Background" type="ColorRect" parent="."]
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 320.0
-offset_bottom = 180.0
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.157, 0.078, 0.196, 1)
 
@@ -31,63 +31,63 @@ editor_description = "Placeholder scenery. Swap these ColorRects for Sprite2D no
 
 [node name="Shape1" type="ColorRect" parent="Decor"]
 offset_left = 0.0
-offset_top = 140.0
-offset_right = 320.0
-offset_bottom = 150.0
+offset_top = 280.0
+offset_right = 640.0
+offset_bottom = 300.0
 mouse_filter = 2
 color = Color(0.353, 0.196, 0.314, 1)
 
 [node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(160, 165)
+position = Vector2(320, 330)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
 shape = SubResource("ground_shape")
 
 [node name="Look" type="ColorRect" parent="Ground"]
-offset_left = -160.0
-offset_top = -15.0
-offset_right = 160.0
-offset_bottom = 15.0
+offset_left = -320.0
+offset_top = -30.0
+offset_right = 320.0
+offset_bottom = 30.0
 mouse_filter = 2
 color = Color(0.275, 0.157, 0.235, 1)
 
 [node name="LeftWall" type="StaticBody2D" parent="."]
-position = Vector2(-4, 90)
+position = Vector2(-8, 180)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
 shape = SubResource("edge_shape")
 
 [node name="RightWall" type="StaticBody2D" parent="."]
-position = Vector2(324, 90)
+position = Vector2(648, 180)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
 shape = SubResource("edge_shape")
 
 [node name="ExitDoor" type="Area2D" parent="."]
-position = Vector2(40, 150)
+position = Vector2(80, 300)
 script = ExtResource("2_exit")
 target_scene = "res://scenes/areas/street.tscn"
 target_spawn = "ArenaDoor"
 needs_interact = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitDoor"]
-position = Vector2(0, -14)
+position = Vector2(0, -28)
 shape = SubResource("door_shape")
 
 [node name="Look" type="ColorRect" parent="ExitDoor"]
-offset_left = -9.0
-offset_top = -30.0
-offset_right = 9.0
+offset_left = -18.0
+offset_top = -60.0
+offset_right = 18.0
 offset_bottom = 0.0
 mouse_filter = 2
 color = Color(0.471, 0.353, 0.235, 1)
 
 [node name="Prompt" type="Label" parent="ExitDoor"]
-offset_left = -12.0
-offset_top = -46.0
-offset_right = 12.0
-offset_bottom = -32.0
-theme_override_font_sizes/font_size = 8
+offset_left = -24.0
+offset_top = -92.0
+offset_right = 24.0
+offset_bottom = -64.0
+theme_override_font_sizes/font_size = 16
 text = "E"
 horizontal_alignment = 1
 
@@ -95,15 +95,15 @@ horizontal_alignment = 1
 editor_description = "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here."
 
 [node name="Door" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(40, 150)
+position = Vector2(80, 300)
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
-position = Vector2(40, 150)
+position = Vector2(80, 300)
 
 [node name="AreaLabel" type="Label" parent="."]
-offset_left = 4.0
-offset_top = 2.0
-offset_right = 200.0
-offset_bottom = 16.0
-theme_override_font_sizes/font_size = 8
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 400.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 16
 text = "Area"

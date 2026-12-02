@@ -41,7 +41,7 @@ func _run() -> void:
 	Input.action_press("move_down")
 	await _frames(120)
 	Input.action_release("move_down")
-	_check(_player().global_position.y < 640, "roof edge stops the witch")
+	_check(_player().global_position.y < 1280, "roof edge stops the witch")
 
 	# Time of day: the tint and backdrop change.
 	tod.set_time(tod.NIGHT)
@@ -58,13 +58,13 @@ func _run() -> void:
 	_check(current_scene.name == "Apartment", "garden door leads down to the apartment")
 
 	# --- side-scrolling areas ---
-	_player().global_position = Vector2(24, 150)
+	_player().global_position = Vector2(48, 300)
 	await _frames(3)
 	await _press_interact()
 	_check(current_scene.name == "CityStreet", "apartment front door leads to the street")
-	_check(_near(_player(), Vector2(146, 150)), "arrive at the street's apartment door")
+	_check(_near(_player(), Vector2(292, 300)), "arrive at the street's apartment door")
 
-	_player().global_position = Vector2(301, 150)
+	_player().global_position = Vector2(602, 300)
 	await _frames(3)
 	await _press_interact()
 	_check(current_scene.name == "BossArena", "street door leads to the arena")
@@ -72,7 +72,7 @@ func _run() -> void:
 	await _press_interact()
 	_check(current_scene.name == "CityStreet", "arena door leads back to the street")
 
-	_player().global_position = Vector2(520, 150)
+	_player().global_position = Vector2(1040, 300)
 	await _frames(3)
 	await _press_interact()
 	_check(current_scene.name == "MushroomSewer", "manhole leads down to the sewer")
@@ -80,25 +80,25 @@ func _run() -> void:
 	await _press_interact()
 	_check(current_scene.name == "CityStreet", "sewer ladder leads back up")
 
-	await _walk_to(Vector2(-10, 150))
+	await _walk_to(Vector2(-20, 300))
 	_check(current_scene.name == "OvergrownLane", "street left edge leads to the overgrown lane")
-	await _walk_to(Vector2(490, 150))
+	await _walk_to(Vector2(980, 300))
 	_check(current_scene.name == "CityStreet", "overgrown lane leads back to the street")
 
-	await _walk_to(Vector2(650, 150))
+	await _walk_to(Vector2(1300, 300))
 	_check(current_scene.name == "FireEscapeAlley", "street right edge leads to the alley")
 
 	# Climb the first flight of stairs by walking right.
 	Input.action_press("move_right")
 	await _frames(150)
 	Input.action_release("move_right")
-	_check(_player().position.y < 470 and _player().is_on_floor(), "the witch can walk up the fire escape")
+	_check(_player().position.y < 940 and _player().is_on_floor(), "the witch can walk up the fire escape")
 
-	await _walk_to(Vector2(-10, 90))
+	await _walk_to(Vector2(-20, 180))
 	_check(current_scene.name == "Rooftops", "alley top leads to the rooftops")
-	await _walk_to(Vector2(-10, 120))
+	await _walk_to(Vector2(-20, 240))
 	_check(current_scene.name == "FireEscapeAlley", "rooftops lead back to the alley")
-	await _walk_to(Vector2(330, 510))
+	await _walk_to(Vector2(660, 1020))
 	_check(current_scene.name == "FactoryEdge", "alley right edge leads to the factory")
 
 	print("\n%s (%d failed)" % ["ALL GOOD" if failures == 0 else "PROBLEMS FOUND", failures])

@@ -20,6 +20,15 @@ def v2(x, y):
     return "Vector2(%g, %g)" % (x, y)
 
 
+# Layout numbers below are written in "half pixels" (the old 320x180 grid)
+# and doubled by w2() for the 640x360 game.
+K = 2
+
+
+def w2(x, y):
+    return v2(x * K, y * K)
+
+
 def col(r, g, b, a=1.0):
     return "Color(%g, %g, %g, %g)" % (r, g, b, a)
 
@@ -89,7 +98,7 @@ class Scene:
 
 def time_sprite(sc, name, parent, folder, layer, pos=(0, 0), extra=None):
     props = {"texture": sc.tex("art/%s/%s_midday.png" % (folder, layer)), "centered": "false",
-             "position": v2(*pos), "script": sc.script("scripts/time_sprite.gd")}
+             "position": w2(*pos), "script": sc.script("scripts/time_sprite.gd")}
     for t in TIMES:
         props[t] = sc.tex("art/%s/%s_%s.png" % (folder, layer, t))
     props.update(extra or {})
@@ -103,8 +112,8 @@ def add_material(sc):
 
 
 def glow(sc, name, parent, pos, colour, size=1.0, always=False, pulse=0.0, speed=0.5, tex="art/effects/glow.png",
-         centered=True):
-    props = {"material": add_material(sc), "position": v2(*pos), "texture": sc.tex(tex),
+         centered=True, raw=False):
+    props = {"material": add_material(sc), "position": (v2 if raw else w2)(*pos), "texture": sc.tex(tex),
              "script": sc.script("scripts/night_glow.gd"), "glow_color": col(*colour)}
     if not centered:
         props["centered"] = "false"
@@ -119,8 +128,8 @@ def glow(sc, name, parent, pos, colour, size=1.0, always=False, pulse=0.0, speed
 
 
 def box_body(sc, name, parent, x0, y0, x1, y1, one_way=False):
-    shape = sc.sub("RectangleShape2D", {"size": v2(x1 - x0, y1 - y0)})
-    p = sc.node(name, "StaticBody2D", parent, {"position": v2((x0 + x1) / 2, (y0 + y1) / 2)})
+    shape = sc.sub("RectangleShape2D", {"size": w2(x1 - x0, y1 - y0)})
+    p = sc.node(name, "StaticBody2D", parent, {"position": w2((x0 + x1) / 2, (y0 + y1) / 2)})
     props = {"shape": shape}
     if one_way:
         props["one_way_collision"] = "true"
@@ -129,7 +138,7 @@ def box_body(sc, name, parent, x0, y0, x1, y1, one_way=False):
 
 
 def segment_body(sc, name, parent, a, b, one_way=True):
-    shape = sc.sub("SegmentShape2D", {"a": v2(*a), "b": v2(*b)})
+    shape = sc.sub("SegmentShape2D", {"a": w2(*a), "b": w2(*b)})
     p = sc.node(name, "StaticBody2D", parent)
     props = {"shape": shape}
     if one_way:
@@ -138,29 +147,31 @@ def segment_body(sc, name, parent, a, b, one_way=True):
     return p
 
 
-def exit_zone(sc, name, pos, size, target, spawn, door=False, note=None):
-    props = {"position": v2(*pos), "script": sc.script("scripts/scene_exit.gd"),
+def exit_zone(sc, name, pos, size, target, spawn, door=False, note=None, raw=False):
+    V = v2 if raw else w2
+    props = {"position": V(*pos), "script": sc.script("scripts/scene_exit.gd"),
              "target_scene": s("res://scenes/areas/%s.tscn" % target), "target_spawn": s(spawn)}
     if door:
         props["needs_interact"] = "true"
     if note:
         props["editor_description"] = s(note)
     p = sc.node(name, "Area2D", ".", props)
-    sc.node("CollisionShape2D", "CollisionShape2D", p, {"shape": sc.sub("RectangleShape2D", {"size": v2(*size)})})
+    sc.node("CollisionShape2D", "CollisionShape2D", p, {"shape": sc.sub("RectangleShape2D", {"size": V(*size)})})
     if door:
         sc.node("Prompt", "Label", p, {
-            "offset_left": "-12.0", "offset_top": "%g" % (-size[1] / 2 - 26), "offset_right": "12.0",
-            "offset_bottom": "%g" % (-size[1] / 2 - 12), "theme_override_font_sizes/font_size": "8",
+            "offset_left": "-20.0", "offset_top": "%g" % (-size[1] * (1 if raw else K) / 2 - 44),
+            "offset_right": "20.0", "offset_bottom": "%g" % (-size[1] * (1 if raw else K) / 2 - 20),
+            "theme_override_font_sizes/font_size": "16",
             "theme_override_colors/font_shadow_color": col(0, 0, 0, 0.7),
             "text": s("E"), "horizontal_alignment": "1"})
     return p
 
 
-def spawns(sc, points):
+def spawns(sc, points, raw=False):
     sc.node("SpawnPoints", "Node2D", ".", {"editor_description": s(
         "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here.")})
     for name, pos in points.items():
-        sc.node(name, "Marker2D", "SpawnPoints", {"position": v2(*pos)})
+        sc.node(name, "Marker2D", "SpawnPoints", {"position": (v2 if raw else w2)(*pos)})
 
 
 def hud(sc):
@@ -170,14 +181,14 @@ def hud(sc):
 def side_scene(root_name, area_name, size, folder, layers, note, tint=True, fixed_tint=None):
     """Root + parallax backgrounds + the time-tinted World node."""
     sc = Scene(root_name, "Node2D", {
-        "editor_description": s(note), "script": None, "area_name": s(area_name), "area_size": v2(*size)})
+        "editor_description": s(note), "script": None, "area_name": s(area_name), "area_size": w2(*size)})
     sc.nodes[0][1]["script"] = sc.script("scripts/area.gd")
     sc.node("Background", "Node2D", ".", {"editor_description": s(
         "Pictures behind everything. Each one has a version per time of day (see time_sprite.gd). "
         "Parallax2D layers scroll slower than the camera, so they look far away.")})
     for (layer, scroll, repeat, src) in layers:
         p = sc.node(layer.capitalize(), "Parallax2D", "Background", {
-            "scroll_scale": v2(*scroll), **({"repeat_size": v2(repeat, 0), "repeat_times": "3"} if repeat else {})})
+            "scroll_scale": v2(*scroll), **({"repeat_size": w2(repeat, 0), "repeat_times": "3"} if repeat else {})})
         if src == "plain":
             sc.node("Picture", "Sprite2D", p, {"texture": sc.tex("art/%s/%s.png" % (folder, layer)), "centered": "false"})
         else:
@@ -205,7 +216,7 @@ def scenery(sc, folder, layer="near", parent="World/..", pos=(0, 0)):
 
 
 def player(sc, pos):
-    sc.node("Player", None, "World", {"position": v2(*pos)},
+    sc.node("Player", None, "World", {"position": w2(*pos)},
             instance=sc.res("PackedScene", "res://scenes/player/player.tscn"))
 
 
@@ -229,9 +240,13 @@ def street():
     ground(sc, 150, 640)
     player(sc, (146, 150))
     sc.node("Glows", "Node2D", ".", {"editor_description": s("Lamps and windows that glow in the evening and at night.")})
-    glow(sc, "ShopWindow1", "Glows", (46, 132), (1, 0.85, 0.55, 0.5), 1.4)
-    glow(sc, "ShopWindow2", "Glows", (384, 132), (1, 0.8, 0.6, 0.5), 1.4)
-    glow(sc, "HomeDoor", "Glows", (146, 126), (1, 0.85, 0.55, 0.6), 0.8)
+    glow(sc, "ShopWindow1", "Glows", (40, 138), (1, 0.85, 0.55, 0.45), 1.4)
+    glow(sc, "ShopWindow2", "Glows", (378, 138), (1, 0.8, 0.6, 0.45), 1.4)
+    glow(sc, "HomeDoor", "Glows", (146, 119), (1, 0.85, 0.55, 0.6), 0.6)
+    for i, bx in enumerate((195, 855)):
+        glow(sc, "LampCone%d" % (i + 1), "Glows", (bx - 64, 161), (1, 0.92, 0.7, 0.45),
+             tex="art/effects/light_cone.png", centered=False, raw=True)
+        glow(sc, "LampBulb%d" % (i + 1), "Glows", (bx, 160), (1, 0.9, 0.6, 0.8), 0.35, raw=True)
     glow(sc, "ArenaDoorGlow", "Glows", (301, 148), (0.7, 0.4, 1, 0.55), 0.7, always=True, pulse=0.5, speed=0.4)
     exit_zone(sc, "LeftExit", (-4, 90), (8, 400), "overgrown", "Right")
     exit_zone(sc, "RightExit", (644, 90), (8, 400), "alley", "Left")
@@ -256,8 +271,8 @@ def overgrown():
     walls(sc, 480, 180, left=False, right=False)
     player(sc, (440, 150))
     sc.node("Glows", "Node2D")
-    glow(sc, "Shop1", "Glows", (130, 132), (1, 0.85, 0.55, 0.45), 1.4)
-    glow(sc, "Shop2", "Glows", (345, 132), (1, 0.85, 0.55, 0.45), 1.4)
+    glow(sc, "Shop1", "Glows", (124, 138), (1, 0.85, 0.55, 0.45), 1.4)
+    glow(sc, "Shop2", "Glows", (339, 138), (1, 0.85, 0.55, 0.45), 1.4)
     exit_zone(sc, "RightExit", (484, 90), (8, 400), "street", "Left")
     spawns(sc, {"Right": (464, 150)})
     hud(sc)
@@ -281,7 +296,7 @@ def alley():
     player(sc, (16, 520))
     sc.node("Glows", "Node2D")
     for i, (dx, dy) in enumerate([(220, 430), (80, 320), (220, 210), (80, 100)]):
-        glow(sc, "DoorLight%d" % (i + 1), "Glows", (dx + 9, dy - 18), (1, 0.85, 0.55, 0.45), 0.6)
+        glow(sc, "DoorLight%d" % (i + 1), "Glows", (dx + 8, dy - 33), (1, 0.85, 0.55, 0.45), 0.5)
     exit_zone(sc, "LeftExit", (-4, 490), (8, 80), "street", "Right")
     exit_zone(sc, "RightExit", (324, 490), (8, 80), "factory", "Left")
     exit_zone(sc, "TopExit", (-4, 70), (8, 80), "rooftops", "Left", note="Off the top landing to the rooftops.")
@@ -312,8 +327,9 @@ def factory():
     walls(sc, 480, 180, left=False)
     player(sc, (16, 150))
     sc.node("Glows", "Node2D")
-    glow(sc, "LampCone", "Glows", (106, 46), (1, 0.92, 0.7, 0.55), tex="art/effects/light_cone.png", centered=False)
-    glow(sc, "LampBulb", "Glows", (138, 47), (1, 0.9, 0.6, 0.8), 0.4)
+    glow(sc, "LampCone", "Glows", (197, 91), (1, 0.92, 0.7, 0.55), tex="art/effects/light_cone.png", centered=False,
+         raw=True)
+    glow(sc, "LampBulb", "Glows", (261, 90), (1, 0.9, 0.6, 0.8), 0.4, raw=True)
     exit_zone(sc, "LeftExit", (-4, 90), (8, 400), "alley", "Right")
     spawns(sc, {"Left": (16, 150)})
     hud(sc)
@@ -374,11 +390,11 @@ def sewer():
             size = rng.choice(["small", "medium"])
         front = where == "floor" and rng.random() < 0.3 and my == 150
         parent = "MushroomsFront" if front else "Background/MushroomsBack"
-        props = {"position": v2(mx, my + (6 if front else 0)), "texture": sc.tex("art/sewer/mushroom_%s_%s.png" % (c, size)),
-                 "offset": v2(0, -{"small": 6, "medium": 9, "big": 14}[size])}
+        props = {"position": w2(mx, my + (6 if front else 0)), "texture": sc.tex("art/sewer/mushroom_%s_%s.png" % (c, size)),
+                 "offset": w2(0, -{"small": 6, "medium": 9, "big": 14}[size])}
         if where == "ceiling":
             props["flip_v"] = "true"
-            props["offset"] = v2(0, {"small": 6, "medium": 9}[size])
+            props["offset"] = w2(0, {"small": 6, "medium": 9}[size])
         name = sc.node("Mushroom%d" % (i + 1), "Sprite2D", parent, props)
         r, g, b = colours[c]
         gsize = {"small": 0.6, "medium": 0.9, "big": 1.3}[size]
@@ -386,11 +402,11 @@ def sewer():
              pulse=0.35, speed=rng.uniform(0.2, 0.5))
     sc.node("Spores", "CPUParticles2D", ".", {
         "editor_description": s("Little glowing specks floating up from the mushrooms."),
-        "position": v2(480, 150), "amount": "70", "lifetime": "7.0", "preprocess": "7.0",
-        "emission_shape": "3", "emission_rect_extents": v2(480, 4),
-        "direction": v2(0, -1), "spread": "30.0", "gravity": v2(0, -4),
-        "initial_velocity_min": "4.0", "initial_velocity_max": "10.0",
-        "scale_amount_min": "1.0", "scale_amount_max": "2.0",
+        "position": w2(480, 150), "amount": "120", "lifetime": "7.0", "preprocess": "7.0",
+        "emission_shape": "3", "emission_rect_extents": w2(480, 4),
+        "direction": v2(0, -1), "spread": "30.0", "gravity": v2(0, -8),
+        "initial_velocity_min": "8.0", "initial_velocity_max": "20.0",
+        "scale_amount_min": "2.0", "scale_amount_max": "3.0",
         "color": col(0.6, 1, 0.95, 0.7), "material": add_material(sc)})
     exit_zone(sc, "Ladder", (29, 136), (16, 28), "street", "Manhole", door=True, note="Climb back up to the street.")
     spawns(sc, {"Ladder": (29, 150)})
@@ -406,7 +422,7 @@ SOLID = {"greenhouse", "stair_hut", "water_tank", "planter_1x3", "planter_3x1", 
 
 
 def P(gx, gy):
-    return (16 + (gx - gy) * 16, (gx + gy) * 8)
+    return (32 + (gx - gy) * 32, (gx + gy) * 16)
 
 
 def prop_scene(name):
@@ -419,20 +435,21 @@ def prop_scene(name):
                                           "offset": v2(-info["anchor"][0], -info["anchor"][1])})
     if name in ("lantern", "pot_tree", "birdbath", "pot_1", "pot_2", "pot_3"):
         k = 0.35
-        pts = [(0, -8 * k * 2), (16 * k * 2, 0), (0, 8 * k * 2), (-16 * k * 2, 0)]
+        pts = [(0, -16 * k * 2), (32 * k * 2, 0), (0, 16 * k * 2), (-32 * k * 2, 0)]
     else:
-        n = (-(w - d) * 8, -(w + d) * 4)
-        pts = [n, (n[0] + w * 16, n[1] + w * 8), (n[0] + (w - d) * 16, n[1] + (w + d) * 8), (n[0] - d * 16, n[1] + d * 8)]
+        n = (-(w - d) * 16, -(w + d) * 8)
+        pts = [n, (n[0] + w * 32, n[1] + w * 16), (n[0] + (w - d) * 32, n[1] + (w + d) * 16),
+               (n[0] - d * 32, n[1] + d * 16)]
         pts = [(x * 0.92, y * 0.92) for x, y in pts]
     if name in SOLID or name.startswith("pot_"):
         sc.node("CollisionPolygon2D", "CollisionPolygon2D", ".", {
             "polygon": "PackedVector2Array(%s)" % ", ".join("%g, %g" % p for p in pts)})
     if name == "lantern":
-        glow(sc, "Glow", ".", (0, -25), (1, 0.85, 0.5, 0.7), 0.7, pulse=0.15, speed=0.3)
+        glow(sc, "Glow", ".", (0, -50), (1, 0.85, 0.5, 0.7), 0.7, pulse=0.15, speed=0.3, raw=True)
     if name == "stair_hut":
-        glow(sc, "DoorLamp", ".", (-13, -12), (1, 0.85, 0.55, 0.7), 0.9)
+        glow(sc, "DoorLamp", ".", (-24, -26), (1, 0.85, 0.55, 0.7), 0.9, raw=True)
     if name == "greenhouse":
-        glow(sc, "InsideGlow", ".", (-4, -18), (0.7, 1, 0.6, 0.35), 2.0, pulse=0.1, speed=0.2)
+        glow(sc, "InsideGlow", ".", (-8, -36), (0.7, 1, 0.6, 0.35), 2.0, pulse=0.1, speed=0.2, raw=True)
     sc.write("scenes/props/rooftop/%s.tscn" % name)
 
 
@@ -490,11 +507,11 @@ def rooftop_garden():
     sc.node("World", "Node2D", ".", {"script": sc.script("scripts/time_tint.gd"), "editor_description": s(
         "Everything here is tinted for the time of day.")})
     sc.node("RoofBack", "Sprite2D", "World", {"texture": sc.tex("art/rooftop/roof_back.png"), "centered": "false",
-                                              "position": v2(-640, -40)})
+                                              "position": v2(-1280, -80)})
     atlas = sc.sub("TileSetAtlasSource", dict(
-        [("texture", sc.tex("art/rooftop/tiles.png")), ("texture_region_size", "Vector2i(32, 16)")] +
+        [("texture", sc.tex("art/rooftop/tiles.png")), ("texture_region_size", "Vector2i(64, 32)")] +
         [("%d:0/0" % i, "0") for i in range(8)]))
-    tileset = sc.sub("TileSet", {"tile_shape": "1", "tile_layout": "5", "tile_size": "Vector2i(32, 16)",
+    tileset = sc.sub("TileSet", {"tile_shape": "1", "tile_layout": "5", "tile_size": "Vector2i(64, 32)",
                                  "sources/0": atlas})
     sc.node("Ground", "TileMapLayer", "World", {
         "editor_description": s("Floor tiles. Tiles in the atlas: grass, grass, grass+flowers, soil rows, "
@@ -508,7 +525,7 @@ def rooftop_garden():
     def put(name, x0, y0, label=None):
         w, d = PROPS[name]["footprint"]
         n = P(x0, y0)
-        pos = (n[0] + (w - d) * 8, n[1] + (w + d) * 4)
+        pos = (n[0] + (w - d) * 16, n[1] + (w + d) * 8)
         label = label or "%s_%d" % (name, len(placed) + 1)
         sc.node(label, None, "World/Objects", {"position": v2(*pos)},
                 instance=sc.res("PackedScene", "res://scenes/props/rooftop/%s.tscn" % name))
@@ -561,7 +578,7 @@ def rooftop_garden():
                 count += 1
                 info = PROPS["crop_" + kind]
                 sc.node("Crop%d" % count, "Sprite2D", "World/Objects", {
-                    "position": v2(cx, cy + 8), "texture": sc.tex("art/rooftop/crops/%s.png" % kind),
+                    "position": v2(cx, cy + 16), "texture": sc.tex("art/rooftop/crops/%s.png" % kind),
                     "centered": "false", "offset": v2(-info["anchor"][0], -info["anchor"][1])})
     for k in range(60):   # sunflowers and wildflowers in the meadows
         sx = rng.choice([(30, 10, 38, 19), (10, 20, 19, 29), (1, 33, 9, 38), (30, 10, 38, 10)])
@@ -574,18 +591,18 @@ def rooftop_garden():
         count += 1
         info = PROPS["crop_" + kind]
         sc.node("Flower%d" % count, "Sprite2D", "World/Objects", {
-            "position": v2(cx + rng.randint(-6, 6), cy + 8 + rng.randint(-2, 2)),
+            "position": v2(cx + rng.randint(-12, 12), cy + 16 + rng.randint(-4, 4)),
             "texture": sc.tex("art/rooftop/crops/%s.png" % kind), "centered": "false",
             "offset": v2(-info["anchor"][0], -info["anchor"][1])})
 
     # where the witch comes out of the stairwell door
-    door = (hut[0] - 11, hut[1] + 18)
-    spawn = (door[0] - 12, door[1] + 8)
+    door = (hut[0] - 24, hut[1] + 36)
+    spawn = (door[0] - 24, door[1] + 16)
     sc.node("Player", None, "World/Objects", {"position": v2(*spawn)},
             instance=sc.res("PackedScene", "res://scenes/player/iso_player.tscn"))
 
     sc.node("RoofFront", "Sprite2D", "World", {"texture": sc.tex("art/rooftop/roof_front.png"), "centered": "false",
-                                               "position": v2(-640, -40), "editor_description": s(
+                                               "position": v2(-1280, -80), "editor_description": s(
             "The outside walls of the building and the railing. Drawn after Objects so the railing is in front.")})
     sc.node("LitWindows", "Sprite2D", "World/RoofFront", {
         "texture": sc.tex("art/rooftop/roof_front_windows.png"), "centered": "false",
@@ -599,10 +616,10 @@ def rooftop_garden():
             "a": v2(*a), "b": v2(*b)})})
 
     sc.node("Camera2D", "Camera2D", ".", {"editor_description": s(
-        "Moved by rooftop_garden.gd to the middle of the current section."), "position": v2(16, 80)})
-    exit_zone(sc, "Door", (door[0] - 3, door[1] + 2), (14, 10), "apartment", "RoofLadder", door=True,
-              note="The stairwell door down to the apartment.")
-    spawns(sc, {"Door": spawn})
+        "Moved by rooftop_garden.gd to the middle of the current section."), "position": v2(32, 160)})
+    exit_zone(sc, "Door", (door[0] - 6, door[1] + 4), (28, 20), "apartment", "RoofLadder", door=True,
+              note="The stairwell door down to the apartment.", raw=True)
+    spawns(sc, {"Door": spawn}, raw=True)
     hud(sc)
     sc.write("scenes/areas/rooftop_garden.tscn")
 

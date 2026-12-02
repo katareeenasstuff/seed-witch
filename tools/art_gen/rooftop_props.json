@@ -1,204 +1,176 @@
 {
  "greenhouse": {
   "anchor": [
-   58,
-   88
+   116,
+   176
   ],
   "footprint": [
    4,
    3
   ],
   "size": [
-   116,
-   118
+   232,
+   236
   ]
  },
  "stair_hut": {
   "anchor": [
-   50,
-   74
+   100,
+   164
   ],
   "footprint": [
    3,
    3
   ],
   "size": [
-   100,
-   100
+   200,
+   216
   ]
  },
  "water_tank": {
   "anchor": [
-   24,
-   62
+   48,
+   124
   ],
   "footprint": [
    2,
    2
   ],
   "size": [
-   48,
-   72
+   96,
+   144
   ]
  },
  "planter_1x3": {
   "anchor": [
-   34,
-   37
+   68,
+   78
   ],
   "footprint": [
    1,
    3
   ],
   "size": [
-   68,
-   55
+   136,
+   114
   ]
  },
  "planter_3x1": {
   "anchor": [
-   34,
-   37
+   68,
+   78
   ],
   "footprint": [
    3,
    1
   ],
   "size": [
-   68,
-   55
+   136,
+   114
   ]
  },
  "shed": {
   "anchor": [
-   34,
-   58
+   68,
+   118
   ],
   "footprint": [
    2,
    2
   ],
   "size": [
-   68,
-   76
+   136,
+   154
   ]
  },
  "bench": {
   "anchor": [
-   26,
-   28
+   52,
+   58
   ],
   "footprint": [
    2,
    1
   ],
   "size": [
-   52,
-   42
+   104,
+   86
   ]
  },
  "crates": {
   "anchor": [
-   18,
-   26
+   36,
+   54
   ],
   "footprint": [
    1,
    1
   ],
   "size": [
-   36,
-   36
+   72,
+   74
   ]
  },
  "pot_tree": {
   "anchor": [
-   15,
-   40
+   30,
+   80
   ],
   "footprint": [
    1,
    1
   ],
   "size": [
-   30,
-   44
+   60,
+   88
   ]
  },
  "pot_1": {
   "anchor": [
-   8,
-   17
+   16,
+   34
   ],
   "footprint": [
    1,
    1
   ],
   "size": [
-   16,
-   20
+   32,
+   40
   ]
  },
  "pot_2": {
   "anchor": [
-   8,
-   17
+   16,
+   34
   ],
   "footprint": [
    1,
    1
   ],
   "size": [
-   16,
-   20
+   32,
+   40
   ]
  },
  "pot_3": {
   "anchor": [
-   8,
-   17
+   16,
+   34
   ],
   "footprint": [
    1,
    1
   ],
   "size": [
-   16,
-   20
+   32,
+   40
   ]
  },
  "lantern": {
   "anchor": [
-   6,
-   32
-  ],
-  "footprint": [
-   1,
-   1
-  ],
-  "size": [
    12,
-   34
-  ]
- },
- "ac_unit": {
-  "anchor": [
-   18,
-   22
-  ],
-  "footprint": [
-   1,
-   1
-  ],
-  "size": [
-   36,
-   32
-  ]
- },
- "birdbath": {
-  "anchor": [
-   12,
-   22
+   64
   ],
   "footprint": [
    1,
@@ -206,77 +178,105 @@
   ],
   "size": [
    24,
-   26
+   68
+  ]
+ },
+ "ac_unit": {
+  "anchor": [
+   36,
+   44
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   72,
+   64
+  ]
+ },
+ "birdbath": {
+  "anchor": [
+   24,
+   44
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   48,
+   52
   ]
  },
  "crop_sprout": {
   "anchor": [
-   5,
-   8
+   10,
+   16
   ],
   "footprint": [
    0,
    0
   ],
   "size": [
-   10,
-   9
+   20,
+   18
   ]
  },
  "crop_carrot": {
   "anchor": [
-   6,
-   10
+   12,
+   21
   ],
   "footprint": [
    0,
    0
   ],
   "size": [
-   12,
-   12
+   24,
+   26
   ]
  },
  "crop_cabbage": {
   "anchor": [
-   7,
-   10
+   14,
+   20
   ],
   "footprint": [
    0,
    0
   ],
   "size": [
-   14,
-   11
+   28,
+   22
   ]
  },
  "crop_sunflower": {
   "anchor": [
-   6,
-   25
+   12,
+   50
   ],
   "footprint": [
    0,
    0
   ],
   "size": [
-   12,
-   26
+   24,
+   52
   ]
  },
  "crop_flowers": {
   "anchor": [
-   6,
-   9
+   12,
+   18
   ],
   "footprint": [
    0,
    0
   ],
   "size": [
-   12,
-   10
+   24,
+   20
   ]
  }
 }

@@ -20,38 +20,38 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="18_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
-size = Vector2(960, 40)
+size = Vector2(1920, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
-size = Vector2(70, 5)
+size = Vector2(140, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
-size = Vector2(80, 5)
+size = Vector2(160, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
-size = Vector2(20, 380)
+size = Vector2(40, 760)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
-size = Vector2(20, 380)
+size = Vector2(40, 760)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6"]
 blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
-size = Vector2(16, 28)
+size = Vector2(32, 56)
 
 [node name="MushroomSewer" type="Node2D"]
 editor_description = "Under the street. Dark tunnels full of glowing mushrooms. No time of day down here."
 script = ExtResource("1_area")
 area_name = "Mushroom Sewer"
-area_size = Vector2(960, 180)
+area_size = Vector2(1920, 360)
 
 [node name="Background" type="Node2D" parent="."]
 editor_description = "Pictures behind everything. Each one has a version per time of day (see time_sprite.gd). Parallax2D layers scroll slower than the camera, so they look far away."
 
 [node name="Far" type="Parallax2D" parent="Background"]
 scroll_scale = Vector2(0.5, 0.5)
-repeat_size = Vector2(480, 0)
+repeat_size = Vector2(960, 0)
 repeat_times = 3
 
 [node name="Picture" type="Sprite2D" parent="Background/Far"]
@@ -72,50 +72,50 @@ centered = false
 editor_description = "Glowing mushrooms behind the witch. Duplicate one (Ctrl+D) and drag it around to add more."
 
 [node name="Ground" type="StaticBody2D" parent="World"]
-position = Vector2(480, 170)
+position = Vector2(960, 340)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
 shape = SubResource("RectangleShape2D_1")
 
 [node name="Ledge1" type="StaticBody2D" parent="World"]
-position = Vector2(335, 120.5)
+position = Vector2(670, 241)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ledge1"]
 shape = SubResource("RectangleShape2D_2")
 one_way_collision = true
 
 [node name="Ledge2" type="StaticBody2D" parent="World"]
-position = Vector2(660, 114.5)
+position = Vector2(1320, 229)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ledge2"]
 shape = SubResource("RectangleShape2D_3")
 one_way_collision = true
 
 [node name="LeftWall" type="StaticBody2D" parent="World"]
-position = Vector2(-10, -10)
+position = Vector2(-20, -20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
 shape = SubResource("RectangleShape2D_4")
 
 [node name="RightWall" type="StaticBody2D" parent="World"]
-position = Vector2(970, -10)
+position = Vector2(1940, -20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
 shape = SubResource("RectangleShape2D_5")
 
 [node name="Player" parent="World" instance=ExtResource("5_player")]
-position = Vector2(29, 150)
+position = Vector2(58, 300)
 
 [node name="MushroomsFront" type="Node2D" parent="."]
 
 [node name="Mushroom1" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(50, 150)
+position = Vector2(100, 300)
 texture = ExtResource("6_mushroom_lime_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom1"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -125,13 +125,13 @@ pulse_amount = 0.35
 pulse_speed = 0.35178613271312464
 
 [node name="Mushroom2" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(75, 150)
+position = Vector2(150, 300)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom2"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -141,13 +141,13 @@ pulse_amount = 0.35
 pulse_speed = 0.22680386217961712
 
 [node name="Mushroom3" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(102, 156)
+position = Vector2(204, 312)
 texture = ExtResource("6_mushroom_lime_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom3"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -157,13 +157,13 @@ pulse_amount = 0.35
 pulse_speed = 0.28758250081323117
 
 [node name="Mushroom4" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(123, 150)
+position = Vector2(246, 300)
 texture = ExtResource("6_mushroom_lime_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom4"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -173,13 +173,13 @@ pulse_amount = 0.35
 pulse_speed = 0.3525117125998255
 
 [node name="Mushroom5" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(164, 150)
+position = Vector2(328, 300)
 texture = ExtResource("10_mushroom_pink_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom5"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -189,13 +189,13 @@ pulse_amount = 0.35
 pulse_speed = 0.32931290518799217
 
 [node name="Mushroom6" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(194, 150)
+position = Vector2(388, 300)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom6"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -205,13 +205,13 @@ pulse_amount = 0.35
 pulse_speed = 0.4437776955903862
 
 [node name="Mushroom7" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(227, 156)
+position = Vector2(454, 312)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom7"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -221,13 +221,13 @@ pulse_amount = 0.35
 pulse_speed = 0.387905223661971
 
 [node name="Mushroom8" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(249, 150)
+position = Vector2(498, 300)
 texture = ExtResource("11_mushroom_pink_big")
-offset = Vector2(0, -14)
+offset = Vector2(0, -28)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom8"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -237,13 +237,13 @@ pulse_amount = 0.35
 pulse_speed = 0.3413720258344979
 
 [node name="Mushroom9" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(269, 150)
+position = Vector2(538, 300)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom9"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -253,13 +253,13 @@ pulse_amount = 0.35
 pulse_speed = 0.25867204829999463
 
 [node name="Mushroom10" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(289, 150)
+position = Vector2(578, 300)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom10"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -269,13 +269,13 @@ pulse_amount = 0.35
 pulse_speed = 0.33234558688768334
 
 [node name="Mushroom11" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(307, 150)
+position = Vector2(614, 300)
 texture = ExtResource("13_mushroom_cyan_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom11"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -285,13 +285,13 @@ pulse_amount = 0.35
 pulse_speed = 0.3766306034937551
 
 [node name="Mushroom12" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(337, 156)
+position = Vector2(674, 312)
 texture = ExtResource("14_mushroom_lime_big")
-offset = Vector2(0, -14)
+offset = Vector2(0, -28)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom12"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -301,13 +301,13 @@ pulse_amount = 0.35
 pulse_speed = 0.29706026412765557
 
 [node name="Mushroom13" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(372, 156)
+position = Vector2(744, 312)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom13"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -317,13 +317,13 @@ pulse_amount = 0.35
 pulse_speed = 0.3746601394163789
 
 [node name="Mushroom14" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(399, 150)
+position = Vector2(798, 300)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom14"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -333,13 +333,13 @@ pulse_amount = 0.35
 pulse_speed = 0.2532619080489671
 
 [node name="Mushroom15" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(442, 156)
+position = Vector2(884, 312)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom15"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -349,13 +349,13 @@ pulse_amount = 0.35
 pulse_speed = 0.4091875644384555
 
 [node name="Mushroom16" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(484, 156)
+position = Vector2(968, 312)
 texture = ExtResource("10_mushroom_pink_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom16"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -365,13 +365,13 @@ pulse_amount = 0.35
 pulse_speed = 0.28669894037025295
 
 [node name="Mushroom17" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(503, 150)
+position = Vector2(1006, 300)
 texture = ExtResource("13_mushroom_cyan_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom17"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -381,13 +381,13 @@ pulse_amount = 0.35
 pulse_speed = 0.4608519605260576
 
 [node name="Mushroom18" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(528, 156)
+position = Vector2(1056, 312)
 texture = ExtResource("15_mushroom_lime_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom18"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -397,13 +397,13 @@ pulse_amount = 0.35
 pulse_speed = 0.2574245614426218
 
 [node name="Mushroom19" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(562, 156)
+position = Vector2(1124, 312)
 texture = ExtResource("10_mushroom_pink_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom19"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -413,13 +413,13 @@ pulse_amount = 0.35
 pulse_speed = 0.3144903904172994
 
 [node name="Mushroom20" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(597, 150)
+position = Vector2(1194, 300)
 texture = ExtResource("13_mushroom_cyan_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom20"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -429,13 +429,13 @@ pulse_amount = 0.35
 pulse_speed = 0.3089974508690771
 
 [node name="Mushroom21" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(626, 150)
+position = Vector2(1252, 300)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom21"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -445,13 +445,13 @@ pulse_amount = 0.35
 pulse_speed = 0.44130472249401564
 
 [node name="Mushroom22" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(652, 156)
+position = Vector2(1304, 312)
 texture = ExtResource("11_mushroom_pink_big")
-offset = Vector2(0, -14)
+offset = Vector2(0, -28)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom22"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -461,13 +461,13 @@ pulse_amount = 0.35
 pulse_speed = 0.49452459485956296
 
 [node name="Mushroom23" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(694, 156)
+position = Vector2(1388, 312)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom23"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -477,13 +477,13 @@ pulse_amount = 0.35
 pulse_speed = 0.2186627568049817
 
 [node name="Mushroom24" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(717, 150)
+position = Vector2(1434, 300)
 texture = ExtResource("15_mushroom_lime_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom24"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -493,13 +493,13 @@ pulse_amount = 0.35
 pulse_speed = 0.49118564236828804
 
 [node name="Mushroom25" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(761, 150)
+position = Vector2(1522, 300)
 texture = ExtResource("15_mushroom_lime_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom25"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -509,13 +509,13 @@ pulse_amount = 0.35
 pulse_speed = 0.3747995218241036
 
 [node name="Mushroom26" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(782, 156)
+position = Vector2(1564, 312)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom26"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -525,13 +525,13 @@ pulse_amount = 0.35
 pulse_speed = 0.35877247592711614
 
 [node name="Mushroom27" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(808, 150)
+position = Vector2(1616, 300)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom27"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -541,13 +541,13 @@ pulse_amount = 0.35
 pulse_speed = 0.27255864986512257
 
 [node name="Mushroom28" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(832, 156)
+position = Vector2(1664, 312)
 texture = ExtResource("10_mushroom_pink_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom28"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -557,13 +557,13 @@ pulse_amount = 0.35
 pulse_speed = 0.32636628846116833
 
 [node name="Mushroom29" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(850, 150)
+position = Vector2(1700, 300)
 texture = ExtResource("13_mushroom_cyan_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom29"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -573,13 +573,13 @@ pulse_amount = 0.35
 pulse_speed = 0.3495739158713298
 
 [node name="Mushroom30" type="Sprite2D" parent="MushroomsFront"]
-position = Vector2(894, 156)
+position = Vector2(1788, 312)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="MushroomsFront/Mushroom30"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -589,13 +589,13 @@ pulse_amount = 0.35
 pulse_speed = 0.27271673722344
 
 [node name="Mushroom31" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(932, 150)
+position = Vector2(1864, 300)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom31"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -605,13 +605,13 @@ pulse_amount = 0.35
 pulse_speed = 0.2785061727651248
 
 [node name="Mushroom32" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(310, 118)
+position = Vector2(620, 236)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom32"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -621,13 +621,13 @@ pulse_amount = 0.35
 pulse_speed = 0.29435501150491283
 
 [node name="Mushroom33" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(335, 118)
+position = Vector2(670, 236)
 texture = ExtResource("16_mushroom_cyan_big")
-offset = Vector2(0, -14)
+offset = Vector2(0, -28)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom33"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -637,13 +637,13 @@ pulse_amount = 0.35
 pulse_speed = 0.4702856473318505
 
 [node name="Mushroom34" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(360, 118)
+position = Vector2(720, 236)
 texture = ExtResource("15_mushroom_lime_small")
-offset = Vector2(0, -6)
+offset = Vector2(0, -12)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom34"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -653,13 +653,13 @@ pulse_amount = 0.35
 pulse_speed = 0.22787258497649632
 
 [node name="Mushroom35" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(630, 112)
+position = Vector2(1260, 224)
 texture = ExtResource("16_mushroom_cyan_big")
-offset = Vector2(0, -14)
+offset = Vector2(0, -28)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom35"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -669,13 +669,13 @@ pulse_amount = 0.35
 pulse_speed = 0.47737321145561834
 
 [node name="Mushroom36" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(660, 112)
+position = Vector2(1320, 224)
 texture = ExtResource("10_mushroom_pink_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom36"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -685,13 +685,13 @@ pulse_amount = 0.35
 pulse_speed = 0.4398513977990244
 
 [node name="Mushroom37" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(690, 112)
+position = Vector2(1380, 224)
 texture = ExtResource("6_mushroom_lime_medium")
-offset = Vector2(0, -9)
+offset = Vector2(0, -18)
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom37"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, -8)
+position = Vector2(0, -16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -701,14 +701,14 @@ pulse_amount = 0.35
 pulse_speed = 0.3584071678263798
 
 [node name="Mushroom38" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(326, 18)
+position = Vector2(652, 36)
 texture = ExtResource("6_mushroom_lime_medium")
-offset = Vector2(0, 9)
+offset = Vector2(0, 18)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom38"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -718,14 +718,14 @@ pulse_amount = 0.35
 pulse_speed = 0.47683998881023043
 
 [node name="Mushroom39" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(879, 18)
+position = Vector2(1758, 36)
 texture = ExtResource("10_mushroom_pink_medium")
-offset = Vector2(0, 9)
+offset = Vector2(0, 18)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom39"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -735,14 +735,14 @@ pulse_amount = 0.35
 pulse_speed = 0.48853214523463173
 
 [node name="Mushroom40" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(338, 18)
+position = Vector2(676, 36)
 texture = ExtResource("15_mushroom_lime_small")
-offset = Vector2(0, 6)
+offset = Vector2(0, 12)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom40"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -752,14 +752,14 @@ pulse_amount = 0.35
 pulse_speed = 0.318439934921942
 
 [node name="Mushroom41" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(258, 18)
+position = Vector2(516, 36)
 texture = ExtResource("6_mushroom_lime_medium")
-offset = Vector2(0, 9)
+offset = Vector2(0, 18)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom41"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -769,14 +769,14 @@ pulse_amount = 0.35
 pulse_speed = 0.40015697521637295
 
 [node name="Mushroom42" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(228, 18)
+position = Vector2(456, 36)
 texture = ExtResource("13_mushroom_cyan_medium")
-offset = Vector2(0, 9)
+offset = Vector2(0, 18)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom42"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -786,14 +786,14 @@ pulse_amount = 0.35
 pulse_speed = 0.3707617807511611
 
 [node name="Mushroom43" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(377, 18)
+position = Vector2(754, 36)
 texture = ExtResource("6_mushroom_lime_medium")
-offset = Vector2(0, 9)
+offset = Vector2(0, 18)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom43"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -803,14 +803,14 @@ pulse_amount = 0.35
 pulse_speed = 0.2655624392584262
 
 [node name="Mushroom44" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(356, 18)
+position = Vector2(712, 36)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, 6)
+offset = Vector2(0, 12)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom44"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -820,14 +820,14 @@ pulse_amount = 0.35
 pulse_speed = 0.20393308313938008
 
 [node name="Mushroom45" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(702, 18)
+position = Vector2(1404, 36)
 texture = ExtResource("10_mushroom_pink_medium")
-offset = Vector2(0, 9)
+offset = Vector2(0, 18)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom45"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -837,14 +837,14 @@ pulse_amount = 0.35
 pulse_speed = 0.4429617027262659
 
 [node name="Mushroom46" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(809, 18)
+position = Vector2(1618, 36)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, 6)
+offset = Vector2(0, 12)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom46"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -854,14 +854,14 @@ pulse_amount = 0.35
 pulse_speed = 0.4636122404432864
 
 [node name="Mushroom47" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(935, 18)
+position = Vector2(1870, 36)
 texture = ExtResource("13_mushroom_cyan_medium")
-offset = Vector2(0, 9)
+offset = Vector2(0, 18)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom47"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -871,14 +871,14 @@ pulse_amount = 0.35
 pulse_speed = 0.44552875584010043
 
 [node name="Mushroom48" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(928, 18)
+position = Vector2(1856, 36)
 texture = ExtResource("6_mushroom_lime_medium")
-offset = Vector2(0, 9)
+offset = Vector2(0, 18)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom48"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.75, 1, 0.4, 0.45)
@@ -888,14 +888,14 @@ pulse_amount = 0.35
 pulse_speed = 0.20791803765070993
 
 [node name="Mushroom49" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(441, 18)
+position = Vector2(882, 36)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, 6)
+offset = Vector2(0, 12)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom49"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -905,14 +905,14 @@ pulse_amount = 0.35
 pulse_speed = 0.34664936787070244
 
 [node name="Mushroom50" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(148, 18)
+position = Vector2(296, 36)
 texture = ExtResource("12_mushroom_pink_small")
-offset = Vector2(0, 6)
+offset = Vector2(0, 12)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom50"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(1, 0.5, 0.9, 0.45)
@@ -922,14 +922,14 @@ pulse_amount = 0.35
 pulse_speed = 0.21241287744619625
 
 [node name="Mushroom51" type="Sprite2D" parent="Background/MushroomsBack"]
-position = Vector2(925, 18)
+position = Vector2(1850, 36)
 texture = ExtResource("9_mushroom_cyan_small")
-offset = Vector2(0, 6)
+offset = Vector2(0, 12)
 flip_v = true
 
 [node name="Glow" type="Sprite2D" parent="Background/MushroomsBack/Mushroom51"]
 material = SubResource("CanvasItemMaterial_6")
-position = Vector2(0, 8)
+position = Vector2(0, 16)
 texture = ExtResource("7_glow")
 script = ExtResource("8_night_glow")
 glow_color = Color(0.5, 0.95, 1, 0.45)
@@ -940,24 +940,24 @@ pulse_speed = 0.28908153438051554
 
 [node name="Spores" type="CPUParticles2D" parent="."]
 editor_description = "Little glowing specks floating up from the mushrooms."
-position = Vector2(480, 150)
-amount = 70
+position = Vector2(960, 300)
+amount = 120
 lifetime = 7.0
 preprocess = 7.0
 emission_shape = 3
-emission_rect_extents = Vector2(480, 4)
+emission_rect_extents = Vector2(960, 8)
 direction = Vector2(0, -1)
 spread = 30.0
-gravity = Vector2(0, -4)
-initial_velocity_min = 4.0
-initial_velocity_max = 10.0
-scale_amount_min = 1.0
-scale_amount_max = 2.0
+gravity = Vector2(0, -8)
+initial_velocity_min = 8.0
+initial_velocity_max = 20.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
 color = Color(0.6, 1, 0.95, 0.7)
 material = SubResource("CanvasItemMaterial_6")
 
 [node name="Ladder" type="Area2D" parent="."]
-position = Vector2(29, 136)
+position = Vector2(58, 272)
 script = ExtResource("17_scene_exit")
 target_scene = "res://scenes/areas/street.tscn"
 target_spawn = "Manhole"
@@ -968,11 +968,11 @@ editor_description = "Climb back up to the street."
 shape = SubResource("RectangleShape2D_7")
 
 [node name="Prompt" type="Label" parent="Ladder"]
-offset_left = -12.0
-offset_top = -40
-offset_right = 12.0
-offset_bottom = -26
-theme_override_font_sizes/font_size = 8
+offset_left = -20.0
+offset_top = -72
+offset_right = 20.0
+offset_bottom = -48
+theme_override_font_sizes/font_size = 16
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
 text = "E"
 horizontal_alignment = 1
@@ -981,6 +981,6 @@ horizontal_alignment = 1
 editor_description = "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here."
 
 [node name="Ladder" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(29, 150)
+position = Vector2(58, 300)
 
 [node name="HUD" parent="." instance=ExtResource("18_hud")]

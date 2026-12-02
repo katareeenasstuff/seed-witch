@@ -4,10 +4,10 @@ extends CharacterBody2D
 ## Unlike the side-scrolling witch she has no gravity or jump: she walks in
 ## eight directions. Up/down movement is squashed to half speed on screen,
 ## because in this view the ground is drawn squashed to half height
-## (the tiles are 32 wide but only 16 tall). That makes diagonal walking
+## (the tiles are 64 wide but only 32 tall). That makes diagonal walking
 ## follow the lines of the tiles exactly.
 
-@export var walk_speed := 70.0
+@export var walk_speed := 150.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 

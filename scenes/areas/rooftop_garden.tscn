@@ -38,7 +38,7 @@
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1"]
 texture = ExtResource("9_tiles")
-texture_region_size = Vector2i(32, 16)
+texture_region_size = Vector2i(64, 32)
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -51,27 +51,27 @@ texture_region_size = Vector2i(32, 16)
 [sub_resource type="TileSet" id="TileSet_2"]
 tile_shape = 1
 tile_layout = 5
-tile_size = Vector2i(32, 16)
+tile_size = Vector2i(64, 32)
 sources/0 = SubResource("TileSetAtlasSource_1")
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_3"]
-a = Vector2(16, 16)
-b = Vector2(624, 320)
+a = Vector2(32, 32)
+b = Vector2(1248, 640)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_4"]
-a = Vector2(624, 320)
-b = Vector2(16, 624)
+a = Vector2(1248, 640)
+b = Vector2(32, 1248)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_5"]
-a = Vector2(16, 624)
-b = Vector2(-592, 320)
+a = Vector2(32, 1248)
+b = Vector2(-1184, 640)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_6"]
-a = Vector2(-592, 320)
-b = Vector2(16, 16)
+a = Vector2(-1184, 640)
+b = Vector2(32, 32)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
-size = Vector2(14, 10)
+size = Vector2(28, 20)
 
 [node name="RooftopGarden" type="Node2D"]
 editor_description = "The big isometric rooftop garden. 4 x 4 sections of 10 x 10 tiles; the camera slides to the next section when the witch crosses into it. Paint tiles on World/Ground, drag props from scenes/props/rooftop into World/Objects."
@@ -87,7 +87,7 @@ editor_description = "The sky and city far behind the roof. A CanvasLayer stays 
 [node name="Sky" type="Sprite2D" parent="Backdrop/Holder"]
 texture = ExtResource("2_backdrop_midday")
 centered = false
-position = Vector2(-50, -40)
+position = Vector2(-100, -80)
 script = ExtResource("3_time_sprite")
 morning = ExtResource("4_backdrop_morning")
 midday = ExtResource("2_backdrop_midday")
@@ -101,7 +101,7 @@ editor_description = "Everything here is tinted for the time of day."
 [node name="RoofBack" type="Sprite2D" parent="World"]
 texture = ExtResource("8_roof_back")
 centered = false
-position = Vector2(-640, -40)
+position = Vector2(-1280, -80)
 
 [node name="Ground" type="TileMapLayer" parent="World"]
 editor_description = "Floor tiles. Tiles in the atlas: grass, grass, grass+flowers, soil rows, soil, stone path, wood deck, roof concrete."
@@ -113,789 +113,789 @@ y_sort_enabled = true
 editor_description = "Props and the witch. Y Sort makes things lower on the screen draw in front."
 
 [node name="StairHut" parent="World/Objects" instance=ExtResource("10_stair_hut")]
-position = Vector2(16, 40)
+position = Vector2(32, 80)
 
 [node name="Greenhouse" parent="World/Objects" instance=ExtResource("11_greenhouse")]
-position = Vector2(200, 132)
+position = Vector2(400, 264)
 
 [node name="Greenhouse2" parent="World/Objects" instance=ExtResource("11_greenhouse")]
-position = Vector2(-280, 372)
+position = Vector2(-560, 744)
 
 [node name="WaterTank" parent="World/Objects" instance=ExtResource("12_water_tank")]
-position = Vector2(352, 200)
+position = Vector2(704, 400)
 
 [node name="ac_unit_5" parent="World/Objects" instance=ExtResource("13_ac_unit")]
-position = Vector2(432, 232)
+position = Vector2(864, 464)
 
 [node name="ac_unit_6" parent="World/Objects" instance=ExtResource("13_ac_unit")]
-position = Vector2(432, 248)
+position = Vector2(864, 496)
 
 [node name="ac_unit_7" parent="World/Objects" instance=ExtResource("13_ac_unit")]
-position = Vector2(256, 224)
+position = Vector2(512, 448)
 
 [node name="crates_8" parent="World/Objects" instance=ExtResource("14_crates")]
-position = Vector2(128, 80)
+position = Vector2(256, 160)
 
 [node name="crates_9" parent="World/Objects" instance=ExtResource("14_crates")]
-position = Vector2(144, 88)
+position = Vector2(288, 176)
 
 [node name="crates_10" parent="World/Objects" instance=ExtResource("14_crates")]
-position = Vector2(112, 88)
+position = Vector2(224, 176)
 
 [node name="crates_11" parent="World/Objects" instance=ExtResource("14_crates")]
-position = Vector2(-64, 464)
+position = Vector2(-128, 928)
 
 [node name="crates_12" parent="World/Objects" instance=ExtResource("14_crates")]
-position = Vector2(-48, 472)
+position = Vector2(-96, 944)
 
 [node name="lantern_13" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(64, 80)
+position = Vector2(128, 160)
 
 [node name="lantern_14" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(176, 184)
+position = Vector2(352, 368)
 
 [node name="lantern_15" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(-144, 184)
+position = Vector2(-288, 368)
 
 [node name="lantern_16" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(336, 264)
+position = Vector2(672, 528)
 
 [node name="lantern_17" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(-304, 264)
+position = Vector2(-608, 528)
 
 [node name="lantern_18" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(-144, 344)
+position = Vector2(-288, 688)
 
 [node name="lantern_19" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(176, 344)
+position = Vector2(352, 688)
 
 [node name="lantern_20" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(16, 424)
+position = Vector2(32, 848)
 
 [node name="lantern_21" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(176, 504)
+position = Vector2(352, 1008)
 
 [node name="lantern_22" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(-144, 504)
+position = Vector2(-288, 1008)
 
 [node name="lantern_23" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(496, 344)
+position = Vector2(992, 688)
 
 [node name="lantern_24" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(-304, 424)
+position = Vector2(-608, 848)
 
 [node name="lantern_25" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(336, 424)
+position = Vector2(672, 848)
 
 [node name="lantern_26" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(-32, 80)
+position = Vector2(-64, 160)
 
 [node name="lantern_27" parent="World/Objects" instance=ExtResource("15_lantern")]
-position = Vector2(-464, 344)
+position = Vector2(-928, 688)
 
 [node name="bench_28" parent="World/Objects" instance=ExtResource("16_bench")]
-position = Vector2(24, 220)
+position = Vector2(48, 440)
 
 [node name="bench_29" parent="World/Objects" instance=ExtResource("16_bench")]
-position = Vector2(24, 540)
+position = Vector2(48, 1080)
 
 [node name="bench_30" parent="World/Objects" instance=ExtResource("16_bench")]
-position = Vector2(-88, 292)
+position = Vector2(-176, 584)
 
 [node name="birdbath_31" parent="World/Objects" instance=ExtResource("17_birdbath")]
-position = Vector2(0, 256)
+position = Vector2(0, 512)
 
 [node name="birdbath_32" parent="World/Objects" instance=ExtResource("17_birdbath")]
-position = Vector2(-160, 336)
+position = Vector2(-320, 672)
 
 [node name="pot_tree_33" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(96, 240)
+position = Vector2(192, 480)
 
 [node name="pot_tree_34" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(-64, 240)
+position = Vector2(-128, 480)
 
 [node name="pot_tree_35" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(-64, 560)
+position = Vector2(-128, 1120)
 
 [node name="pot_tree_36" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(96, 560)
+position = Vector2(192, 1120)
 
 [node name="pot_tree_37" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(16, 344)
+position = Vector2(32, 688)
 
 [node name="pot_tree_38" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(-16, 360)
+position = Vector2(-32, 720)
 
 [node name="pot_tree_39" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(-80, 392)
+position = Vector2(-160, 784)
 
 [node name="pot_tree_40" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(48, 360)
+position = Vector2(96, 720)
 
 [node name="pot_tree_41" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(-48, 408)
+position = Vector2(-96, 816)
 
 [node name="pot_tree_42" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(112, 392)
+position = Vector2(224, 784)
 
 [node name="pot_tree_43" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(80, 408)
+position = Vector2(160, 816)
 
 [node name="pot_tree_44" parent="World/Objects" instance=ExtResource("18_pot_tree")]
-position = Vector2(16, 440)
+position = Vector2(32, 880)
 
 [node name="Shed" parent="World/Objects" instance=ExtResource("19_shed")]
-position = Vector2(-464, 272)
+position = Vector2(-928, 544)
 
 [node name="Shed2" parent="World/Objects" instance=ExtResource("19_shed")]
-position = Vector2(-176, 448)
+position = Vector2(-352, 896)
 
 [node name="planter_1x3_47" parent="World/Objects" instance=ExtResource("20_planter_1x3")]
-position = Vector2(-336, 312)
+position = Vector2(-672, 624)
 
 [node name="planter_1x3_48" parent="World/Objects" instance=ExtResource("20_planter_1x3")]
-position = Vector2(-304, 328)
+position = Vector2(-608, 656)
 
 [node name="planter_3x1_49" parent="World/Objects" instance=ExtResource("21_planter_3x1")]
-position = Vector2(-288, 192)
+position = Vector2(-576, 384)
 
 [node name="planter_3x1_50" parent="World/Objects" instance=ExtResource("21_planter_3x1")]
-position = Vector2(-384, 240)
+position = Vector2(-768, 480)
 
 [node name="planter_3x1_51" parent="World/Objects" instance=ExtResource("21_planter_3x1")]
-position = Vector2(96, 160)
+position = Vector2(192, 320)
 
 [node name="planter_3x1_52" parent="World/Objects" instance=ExtResource("21_planter_3x1")]
-position = Vector2(160, 192)
+position = Vector2(320, 384)
 
 [node name="planter_3x1_53" parent="World/Objects" instance=ExtResource("21_planter_3x1")]
-position = Vector2(352, 352)
+position = Vector2(704, 704)
 
 [node name="planter_3x1_54" parent="World/Objects" instance=ExtResource("21_planter_3x1")]
-position = Vector2(288, 384)
+position = Vector2(576, 768)
 
 [node name="planter_3x1_55" parent="World/Objects" instance=ExtResource("21_planter_3x1")]
-position = Vector2(416, 384)
+position = Vector2(832, 768)
 
 [node name="planter_3x1_56" parent="World/Objects" instance=ExtResource("21_planter_3x1")]
-position = Vector2(352, 416)
+position = Vector2(704, 832)
 
 [node name="pot_1_57" parent="World/Objects" instance=ExtResource("22_pot_1")]
-position = Vector2(256, 256)
+position = Vector2(512, 512)
 
 [node name="pot_2_58" parent="World/Objects" instance=ExtResource("23_pot_2")]
-position = Vector2(-288, 448)
+position = Vector2(-576, 896)
 
 [node name="pot_2_59" parent="World/Objects" instance=ExtResource("23_pot_2")]
-position = Vector2(-16, 456)
+position = Vector2(-32, 912)
 
 [node name="pot_3_60" parent="World/Objects" instance=ExtResource("24_pot_3")]
-position = Vector2(0, 320)
+position = Vector2(0, 640)
 
 [node name="pot_1_61" parent="World/Objects" instance=ExtResource("22_pot_1")]
-position = Vector2(176, 296)
+position = Vector2(352, 592)
 
 [node name="pot_3_62" parent="World/Objects" instance=ExtResource("24_pot_3")]
-position = Vector2(-48, 504)
+position = Vector2(-96, 1008)
 
 [node name="pot_1_63" parent="World/Objects" instance=ExtResource("22_pot_1")]
-position = Vector2(80, 344)
+position = Vector2(160, 688)
 
 [node name="pot_2_64" parent="World/Objects" instance=ExtResource("23_pot_2")]
-position = Vector2(-208, 312)
+position = Vector2(-416, 624)
 
 [node name="pot_1_65" parent="World/Objects" instance=ExtResource("22_pot_1")]
-position = Vector2(-48, 328)
+position = Vector2(-96, 656)
 
 [node name="Crop1" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-128, 112)
+position = Vector2(-256, 224)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop2" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-160, 112)
+position = Vector2(-320, 224)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop3" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-128, 128)
+position = Vector2(-256, 256)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop4" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-160, 128)
+position = Vector2(-320, 256)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop5" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-192, 128)
+position = Vector2(-384, 256)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop6" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-224, 144)
+position = Vector2(-448, 288)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop7" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-192, 160)
+position = Vector2(-384, 320)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop8" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-224, 160)
+position = Vector2(-448, 320)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop9" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-224, 176)
+position = Vector2(-448, 352)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop10" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-64, 160)
+position = Vector2(-128, 320)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop11" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-64, 176)
+position = Vector2(-128, 352)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop12" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-128, 192)
+position = Vector2(-256, 384)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop13" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-96, 208)
+position = Vector2(-192, 416)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop14" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-128, 208)
+position = Vector2(-256, 416)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop15" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-160, 208)
+position = Vector2(-320, 416)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop16" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-128, 224)
+position = Vector2(-256, 448)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop17" type="Sprite2D" parent="World/Objects"]
-position = Vector2(480, 256)
+position = Vector2(960, 512)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop18" type="Sprite2D" parent="World/Objects"]
-position = Vector2(512, 272)
+position = Vector2(1024, 544)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop19" type="Sprite2D" parent="World/Objects"]
-position = Vector2(480, 272)
+position = Vector2(960, 544)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop20" type="Sprite2D" parent="World/Objects"]
-position = Vector2(448, 272)
+position = Vector2(896, 544)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop21" type="Sprite2D" parent="World/Objects"]
-position = Vector2(480, 288)
+position = Vector2(960, 576)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop22" type="Sprite2D" parent="World/Objects"]
-position = Vector2(416, 304)
+position = Vector2(832, 608)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop23" type="Sprite2D" parent="World/Objects"]
-position = Vector2(448, 320)
+position = Vector2(896, 640)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop24" type="Sprite2D" parent="World/Objects"]
-position = Vector2(480, 336)
+position = Vector2(960, 672)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop25" type="Sprite2D" parent="World/Objects"]
-position = Vector2(512, 352)
+position = Vector2(1024, 704)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop26" type="Sprite2D" parent="World/Objects"]
-position = Vector2(384, 304)
+position = Vector2(768, 608)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop27" type="Sprite2D" parent="World/Objects"]
-position = Vector2(416, 320)
+position = Vector2(832, 640)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop28" type="Sprite2D" parent="World/Objects"]
-position = Vector2(448, 336)
+position = Vector2(896, 672)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop29" type="Sprite2D" parent="World/Objects"]
-position = Vector2(480, 352)
+position = Vector2(960, 704)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop30" type="Sprite2D" parent="World/Objects"]
-position = Vector2(512, 368)
+position = Vector2(1024, 736)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop31" type="Sprite2D" parent="World/Objects"]
-position = Vector2(384, 320)
+position = Vector2(768, 640)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop32" type="Sprite2D" parent="World/Objects"]
-position = Vector2(448, 352)
+position = Vector2(896, 704)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop33" type="Sprite2D" parent="World/Objects"]
-position = Vector2(480, 368)
+position = Vector2(960, 736)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop34" type="Sprite2D" parent="World/Objects"]
-position = Vector2(544, 304)
+position = Vector2(1088, 608)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop35" type="Sprite2D" parent="World/Objects"]
-position = Vector2(544, 320)
+position = Vector2(1088, 640)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop36" type="Sprite2D" parent="World/Objects"]
-position = Vector2(576, 336)
+position = Vector2(1152, 672)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop37" type="Sprite2D" parent="World/Objects"]
-position = Vector2(160, 256)
+position = Vector2(320, 512)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop38" type="Sprite2D" parent="World/Objects"]
-position = Vector2(192, 272)
+position = Vector2(384, 544)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop39" type="Sprite2D" parent="World/Objects"]
-position = Vector2(160, 272)
+position = Vector2(320, 544)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop40" type="Sprite2D" parent="World/Objects"]
-position = Vector2(128, 272)
+position = Vector2(256, 544)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop41" type="Sprite2D" parent="World/Objects"]
-position = Vector2(160, 288)
+position = Vector2(320, 576)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop42" type="Sprite2D" parent="World/Objects"]
-position = Vector2(128, 304)
+position = Vector2(256, 608)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop43" type="Sprite2D" parent="World/Objects"]
-position = Vector2(96, 304)
+position = Vector2(192, 608)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop44" type="Sprite2D" parent="World/Objects"]
-position = Vector2(64, 304)
+position = Vector2(128, 608)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop45" type="Sprite2D" parent="World/Objects"]
-position = Vector2(96, 320)
+position = Vector2(192, 640)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop46" type="Sprite2D" parent="World/Objects"]
-position = Vector2(64, 320)
+position = Vector2(128, 640)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop47" type="Sprite2D" parent="World/Objects"]
-position = Vector2(288, 320)
+position = Vector2(576, 640)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop48" type="Sprite2D" parent="World/Objects"]
-position = Vector2(256, 320)
+position = Vector2(512, 640)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop49" type="Sprite2D" parent="World/Objects"]
-position = Vector2(256, 336)
+position = Vector2(512, 672)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop50" type="Sprite2D" parent="World/Objects"]
-position = Vector2(256, 352)
+position = Vector2(512, 704)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop51" type="Sprite2D" parent="World/Objects"]
-position = Vector2(224, 352)
+position = Vector2(448, 704)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop52" type="Sprite2D" parent="World/Objects"]
-position = Vector2(224, 368)
+position = Vector2(448, 736)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop53" type="Sprite2D" parent="World/Objects"]
-position = Vector2(192, 368)
+position = Vector2(384, 736)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop54" type="Sprite2D" parent="World/Objects"]
-position = Vector2(192, 384)
+position = Vector2(384, 768)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop55" type="Sprite2D" parent="World/Objects"]
-position = Vector2(192, 416)
+position = Vector2(384, 832)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop56" type="Sprite2D" parent="World/Objects"]
-position = Vector2(224, 432)
+position = Vector2(448, 864)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop57" type="Sprite2D" parent="World/Objects"]
-position = Vector2(160, 416)
+position = Vector2(320, 832)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop58" type="Sprite2D" parent="World/Objects"]
-position = Vector2(192, 432)
+position = Vector2(384, 864)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop59" type="Sprite2D" parent="World/Objects"]
-position = Vector2(192, 448)
+position = Vector2(384, 896)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop60" type="Sprite2D" parent="World/Objects"]
-position = Vector2(128, 432)
+position = Vector2(256, 864)
 texture = ExtResource("25_sprout")
 centered = false
-offset = Vector2(-5, -8)
+offset = Vector2(-10, -16)
 
 [node name="Crop61" type="Sprite2D" parent="World/Objects"]
-position = Vector2(288, 464)
+position = Vector2(576, 928)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop62" type="Sprite2D" parent="World/Objects"]
-position = Vector2(256, 464)
+position = Vector2(512, 928)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop63" type="Sprite2D" parent="World/Objects"]
-position = Vector2(256, 480)
+position = Vector2(512, 960)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop64" type="Sprite2D" parent="World/Objects"]
-position = Vector2(224, 480)
+position = Vector2(448, 960)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop65" type="Sprite2D" parent="World/Objects"]
-position = Vector2(256, 496)
+position = Vector2(512, 992)
 texture = ExtResource("26_carrot")
 centered = false
-offset = Vector2(-6, -10)
+offset = Vector2(-12, -21)
 
 [node name="Crop66" type="Sprite2D" parent="World/Objects"]
-position = Vector2(128, 496)
+position = Vector2(256, 992)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop67" type="Sprite2D" parent="World/Objects"]
-position = Vector2(160, 512)
+position = Vector2(320, 1024)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop68" type="Sprite2D" parent="World/Objects"]
-position = Vector2(192, 528)
+position = Vector2(384, 1056)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop69" type="Sprite2D" parent="World/Objects"]
-position = Vector2(64, 480)
+position = Vector2(128, 960)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop70" type="Sprite2D" parent="World/Objects"]
-position = Vector2(96, 496)
+position = Vector2(192, 992)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop71" type="Sprite2D" parent="World/Objects"]
-position = Vector2(128, 512)
+position = Vector2(256, 1024)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop72" type="Sprite2D" parent="World/Objects"]
-position = Vector2(160, 528)
+position = Vector2(320, 1056)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop73" type="Sprite2D" parent="World/Objects"]
-position = Vector2(32, 480)
+position = Vector2(64, 960)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop74" type="Sprite2D" parent="World/Objects"]
-position = Vector2(96, 512)
+position = Vector2(192, 1024)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Crop75" type="Sprite2D" parent="World/Objects"]
-position = Vector2(128, 528)
+position = Vector2(256, 1056)
 texture = ExtResource("27_cabbage")
 centered = false
-offset = Vector2(-7, -10)
+offset = Vector2(-14, -20)
 
 [node name="Flower76" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-180, 265)
+position = Vector2(-360, 531)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower77" type="Sprite2D" parent="World/Objects"]
-position = Vector2(213, 409)
+position = Vector2(427, 819)
 texture = ExtResource("29_sunflower")
 centered = false
-offset = Vector2(-6, -25)
+offset = Vector2(-12, -50)
 
 [node name="Flower78" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-195, 270)
+position = Vector2(-389, 540)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower79" type="Sprite2D" parent="World/Objects"]
-position = Vector2(225, 399)
+position = Vector2(450, 799)
 texture = ExtResource("29_sunflower")
 centered = false
-offset = Vector2(-6, -25)
+offset = Vector2(-12, -50)
 
 [node name="Flower80" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-442, 369)
+position = Vector2(-884, 739)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower81" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-144, 375)
+position = Vector2(-287, 750)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower82" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-197, 351)
+position = Vector2(-394, 702)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower83" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-182, 377)
+position = Vector2(-364, 754)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower84" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-92, 367)
+position = Vector2(-184, 734)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower85" type="Sprite2D" parent="World/Objects"]
-position = Vector2(381, 399)
+position = Vector2(763, 799)
 texture = ExtResource("29_sunflower")
 centered = false
-offset = Vector2(-6, -25)
+offset = Vector2(-12, -50)
 
 [node name="Flower86" type="Sprite2D" parent="World/Objects"]
-position = Vector2(332, 455)
+position = Vector2(665, 910)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower87" type="Sprite2D" parent="World/Objects"]
-position = Vector2(396, 410)
+position = Vector2(793, 820)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower88" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-494, 296)
+position = Vector2(-988, 592)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower89" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-362, 343)
+position = Vector2(-724, 686)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower90" type="Sprite2D" parent="World/Objects"]
-position = Vector2(186, 402)
+position = Vector2(373, 804)
 texture = ExtResource("29_sunflower")
 centered = false
-offset = Vector2(-6, -25)
+offset = Vector2(-12, -50)
 
 [node name="Flower91" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-422, 366)
+position = Vector2(-844, 733)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower92" type="Sprite2D" parent="World/Objects"]
-position = Vector2(258, 402)
+position = Vector2(516, 804)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower93" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-182, 262)
+position = Vector2(-364, 525)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower94" type="Sprite2D" parent="World/Objects"]
-position = Vector2(308, 362)
+position = Vector2(617, 724)
 texture = ExtResource("29_sunflower")
 centered = false
-offset = Vector2(-6, -25)
+offset = Vector2(-12, -50)
 
 [node name="Flower95" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-526, 297)
+position = Vector2(-1052, 594)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower96" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-235, 343)
+position = Vector2(-470, 686)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Flower97" type="Sprite2D" parent="World/Objects"]
-position = Vector2(-443, 383)
+position = Vector2(-885, 767)
 texture = ExtResource("28_flowers")
 centered = false
-offset = Vector2(-6, -9)
+offset = Vector2(-12, -18)
 
 [node name="Player" parent="World/Objects" instance=ExtResource("30_iso_player")]
-position = Vector2(-7, 66)
+position = Vector2(-16, 132)
 
 [node name="RoofFront" type="Sprite2D" parent="World"]
 texture = ExtResource("31_roof_front")
 centered = false
-position = Vector2(-640, -40)
+position = Vector2(-1280, -80)
 editor_description = "The outside walls of the building and the railing. Drawn after Objects so the railing is in front."
 
 [node name="LitWindows" type="Sprite2D" parent="World/RoofFront"]
@@ -921,10 +921,10 @@ shape = SubResource("SegmentShape2D_6")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 editor_description = "Moved by rooftop_garden.gd to the middle of the current section."
-position = Vector2(16, 80)
+position = Vector2(32, 160)
 
 [node name="Door" type="Area2D" parent="."]
-position = Vector2(2, 60)
+position = Vector2(2, 120)
 script = ExtResource("34_scene_exit")
 target_scene = "res://scenes/areas/apartment.tscn"
 target_spawn = "RoofLadder"
@@ -935,11 +935,11 @@ editor_description = "The stairwell door down to the apartment."
 shape = SubResource("RectangleShape2D_7")
 
 [node name="Prompt" type="Label" parent="Door"]
-offset_left = -12.0
-offset_top = -31
-offset_right = 12.0
-offset_bottom = -17
-theme_override_font_sizes/font_size = 8
+offset_left = -20.0
+offset_top = -54
+offset_right = 20.0
+offset_bottom = -30
+theme_override_font_sizes/font_size = 16
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
 text = "E"
 horizontal_alignment = 1
@@ -948,6 +948,6 @@ horizontal_alignment = 1
 editor_description = "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here."
 
 [node name="Door" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(-7, 66)
+position = Vector2(-16, 132)
 
 [node name="HUD" parent="." instance=ExtResource("35_hud")]

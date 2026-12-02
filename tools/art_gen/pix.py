@@ -200,33 +200,57 @@ def cloud(img, cx, cy, w, h, time, rng):
             px(img, x, y, c)
 
 
-def sky(w, h, time, rng, horizon=None, clouds=True, sun_x=None):
+def sky(w, h, time, rng, horizon=None, clouds=True, sun_x=None, scale=2):
+    k = scale
     img = new(w, h)
-    vgradient(img, 0, 0, w, h if horizon is None else horizon, SKY[time], bands=10)
+    vgradient(img, 0, 0, w, h if horizon is None else horizon, SKY[time], bands=14)
     if horizon is not None and horizon < h:
         rect(img, 0, horizon, w, h - horizon, SKY[time][-1][1])
     if time == "night":
         srng = random.Random(7)
-        for _ in range(w * h // 90):
-            x, y = srng.randrange(w), srng.randrange(int(h * 0.7))
-            px(img, x, y, hexc("#c9cff7") if srng.random() < 0.2 else hexc("#6f76b3"))
+        for _ in range(w * h // 120):
+            x, y = srng.randrange(w), srng.randrange(int(h * 0.75))
+            r = srng.random()
+            px(img, x, y, hexc("#e6e9ff") if r < 0.12 else hexc("#8e95cc") if r < 0.5 else hexc("#4f5590"))
+            if r < 0.03:  # twinkly cross stars
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    px(img, x + dx, y + dy, hexc("#8e95cc"))
         mx, my = (sun_x or int(w * 0.78)), int(h * 0.18)
-        disc(img, mx, my, 7, hexc("#f4f0d6"))
-        disc(img, mx + 3, my - 2, 6, SKY[time][0][1])  # crescent bite
+        R = 7 * k
+        bx, by = mx + 3 * k, my - 2 * k
+        for y in range(int(my - R - 4), int(my + R + 5)):
+            for x in range(int(mx - R - 4), int(mx + R + 5)):
+                d = math.hypot(x - mx, y - my)
+                bite = math.hypot(x - bx, y - by) <= 6 * k
+                if d <= R and not bite:
+                    px(img, x, y, hexc("#f4f0d6") if d < R - 1 else hexc("#d8d2b8"))
+                elif d <= R + 3 and not bite and BAYER4[y % 4, x % 4] < 0.5:
+                    px(img, x, y, mix(img.getpixel((x, y)), hexc("#f4f0d6"), 0.25))
+        disc(img, mx - 3 * k, my + 2 * k, 1.5 * k, hexc("#d8d2b8"))
     elif time == "morning":
-        disc(img, sun_x or int(w * 0.2), int(h * 0.62), 10, hexc("#fff4cf"))
+        sx, sy = sun_x or int(w * 0.2), int(h * 0.62)
+        disc(img, sx, sy, 10 * k + 6, mix(SKY[time][-1][1], hexc("#fff4cf"), 0.5))
+        disc(img, sx, sy, 10 * k, hexc("#fff4cf"))
     elif time == "evening":
         sx, sy = sun_x or int(w * 0.7), int(h * 0.72)
-        disc(img, sx, sy, 13, hexc("#ffd27a"))
-        disc(img, sx, sy, 10, hexc("#fff0b5"))
+        disc(img, sx, sy, 13 * k + 8, mix(SKY[time][-1][1], hexc("#ffd27a"), 0.5))
+        disc(img, sx, sy, 13 * k, hexc("#ffd27a"))
+        disc(img, sx, sy, 10 * k, hexc("#fff0b5"))
+        for j in range(4):   # thin cloud streaks across the sun
+            rect(img, sx - 40, sy - 6 + j * 7, 80 - j * 10, 2, hexc("#e2876a"))
     else:
         sx, sy = sun_x or int(w * 0.85), int(h * 0.12)
-        disc(img, sx, sy, 11, hexc("#fffbe8"))
+        disc(img, sx, sy, 11 * k + 5, mix(SKY[time][0][1], hexc("#fffbe8"), 0.4))
+        disc(img, sx, sy, 11 * k, hexc("#fffbe8"))
     if clouds:
         crng = random.Random(3)
-        for _ in range(max(2, w // 110)):
-            cloud(img, crng.randrange(w), crng.randint(int(h * 0.25), int(h * 0.55)),
-                  crng.randint(40, 80), crng.randint(9, 14), time, crng)
+        for _ in range(max(2, w // 200)):
+            cloud(img, crng.randrange(w), crng.randint(int(h * 0.22), int(h * 0.55)),
+                  crng.randint(40, 80) * k, crng.randint(9, 14) * k, time, crng)
+        for _ in range(max(2, w // 160)):   # small wisps
+            cx, cy = crng.randrange(w), crng.randint(int(h * 0.1), int(h * 0.4))
+            for j in range(3):
+                rect(img, cx + crng.randint(-6, 6), cy + j * 3, crng.randint(20, 50), 2, CLOUD[time][1])
     return img
 
 

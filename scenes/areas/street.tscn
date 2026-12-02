@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/area.gd" id="1_area"]
 [ext_resource type="Texture2D" path="res://art/backgrounds/sky/sky_midday.png" id="2_sky_midday"]
@@ -22,35 +22,36 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="20_player"]
 [ext_resource type="Texture2D" path="res://art/effects/glow.png" id="21_glow"]
 [ext_resource type="Script" path="res://scripts/night_glow.gd" id="22_night_glow"]
-[ext_resource type="Script" path="res://scripts/scene_exit.gd" id="23_scene_exit"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="24_hud"]
+[ext_resource type="Texture2D" path="res://art/effects/light_cone.png" id="23_light_cone"]
+[ext_resource type="Script" path="res://scripts/scene_exit.gd" id="24_scene_exit"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="25_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
-size = Vector2(640, 40)
+size = Vector2(1280, 80)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2"]
 blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
-size = Vector2(8, 400)
+size = Vector2(16, 800)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
-size = Vector2(8, 400)
+size = Vector2(16, 800)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
-size = Vector2(16, 28)
+size = Vector2(32, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
-size = Vector2(18, 28)
+size = Vector2(36, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
-size = Vector2(20, 20)
+size = Vector2(40, 40)
 
 [node name="CityStreet" type="Node2D"]
 editor_description = "kat's street. Doors: her apartment, the boss arena (dark door) and the manhole down to the sewer."
 script = ExtResource("1_area")
 area_name = "Pastel Street"
-area_size = Vector2(640, 180)
+area_size = Vector2(1280, 360)
 
 [node name="Background" type="Node2D" parent="."]
 editor_description = "Pictures behind everything. Each one has a version per time of day (see time_sprite.gd). Parallax2D layers scroll slower than the camera, so they look far away."
@@ -70,7 +71,7 @@ night = ExtResource("6_sky_night")
 
 [node name="Far" type="Parallax2D" parent="Background"]
 scroll_scale = Vector2(0.2, 0.2)
-repeat_size = Vector2(320, 0)
+repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Picture" type="Sprite2D" parent="Background/Far"]
@@ -85,7 +86,7 @@ night = ExtResource("10_far_night")
 
 [node name="Mid" type="Parallax2D" parent="Background"]
 scroll_scale = Vector2(0.5, 0.5)
-repeat_size = Vector2(480, 0)
+repeat_size = Vector2(960, 0)
 repeat_times = 3
 
 [node name="Picture" type="Sprite2D" parent="Background/Mid"]
@@ -113,44 +114,76 @@ evening = ExtResource("18_near_evening")
 night = ExtResource("19_near_night")
 
 [node name="Ground" type="StaticBody2D" parent="World"]
-position = Vector2(320, 170)
+position = Vector2(640, 340)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
 shape = SubResource("RectangleShape2D_1")
 
 [node name="Player" parent="World" instance=ExtResource("20_player")]
-position = Vector2(146, 150)
+position = Vector2(292, 300)
 
 [node name="Glows" type="Node2D" parent="."]
 editor_description = "Lamps and windows that glow in the evening and at night."
 
 [node name="ShopWindow1" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_2")
-position = Vector2(46, 132)
+position = Vector2(80, 276)
 texture = ExtResource("21_glow")
 script = ExtResource("22_night_glow")
-glow_color = Color(1, 0.85, 0.55, 0.5)
+glow_color = Color(1, 0.85, 0.55, 0.45)
 scale = Vector2(1.4, 1.4)
 
 [node name="ShopWindow2" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_2")
-position = Vector2(384, 132)
+position = Vector2(756, 276)
 texture = ExtResource("21_glow")
 script = ExtResource("22_night_glow")
-glow_color = Color(1, 0.8, 0.6, 0.5)
+glow_color = Color(1, 0.8, 0.6, 0.45)
 scale = Vector2(1.4, 1.4)
 
 [node name="HomeDoor" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_2")
-position = Vector2(146, 126)
+position = Vector2(292, 238)
 texture = ExtResource("21_glow")
 script = ExtResource("22_night_glow")
 glow_color = Color(1, 0.85, 0.55, 0.6)
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.6, 0.6)
+
+[node name="LampCone1" type="Sprite2D" parent="Glows"]
+material = SubResource("CanvasItemMaterial_2")
+position = Vector2(131, 161)
+texture = ExtResource("23_light_cone")
+script = ExtResource("22_night_glow")
+glow_color = Color(1, 0.92, 0.7, 0.45)
+centered = false
+
+[node name="LampBulb1" type="Sprite2D" parent="Glows"]
+material = SubResource("CanvasItemMaterial_2")
+position = Vector2(195, 160)
+texture = ExtResource("21_glow")
+script = ExtResource("22_night_glow")
+glow_color = Color(1, 0.9, 0.6, 0.8)
+scale = Vector2(0.35, 0.35)
+
+[node name="LampCone2" type="Sprite2D" parent="Glows"]
+material = SubResource("CanvasItemMaterial_2")
+position = Vector2(791, 161)
+texture = ExtResource("23_light_cone")
+script = ExtResource("22_night_glow")
+glow_color = Color(1, 0.92, 0.7, 0.45)
+centered = false
+
+[node name="LampBulb2" type="Sprite2D" parent="Glows"]
+material = SubResource("CanvasItemMaterial_2")
+position = Vector2(855, 160)
+texture = ExtResource("21_glow")
+script = ExtResource("22_night_glow")
+glow_color = Color(1, 0.9, 0.6, 0.8)
+scale = Vector2(0.35, 0.35)
 
 [node name="ArenaDoorGlow" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_2")
-position = Vector2(301, 148)
+position = Vector2(602, 296)
 texture = ExtResource("21_glow")
 script = ExtResource("22_night_glow")
 glow_color = Color(0.7, 0.4, 1, 0.55)
@@ -160,8 +193,8 @@ pulse_amount = 0.5
 pulse_speed = 0.4
 
 [node name="LeftExit" type="Area2D" parent="."]
-position = Vector2(-4, 90)
-script = ExtResource("23_scene_exit")
+position = Vector2(-8, 180)
+script = ExtResource("24_scene_exit")
 target_scene = "res://scenes/areas/overgrown.tscn"
 target_spawn = "Right"
 
@@ -169,8 +202,8 @@ target_spawn = "Right"
 shape = SubResource("RectangleShape2D_3")
 
 [node name="RightExit" type="Area2D" parent="."]
-position = Vector2(644, 90)
-script = ExtResource("23_scene_exit")
+position = Vector2(1288, 180)
+script = ExtResource("24_scene_exit")
 target_scene = "res://scenes/areas/alley.tscn"
 target_spawn = "Left"
 
@@ -178,8 +211,8 @@ target_spawn = "Left"
 shape = SubResource("RectangleShape2D_4")
 
 [node name="ApartmentDoor" type="Area2D" parent="."]
-position = Vector2(146, 136)
-script = ExtResource("23_scene_exit")
+position = Vector2(292, 272)
+script = ExtResource("24_scene_exit")
 target_scene = "res://scenes/areas/apartment.tscn"
 target_spawn = "FrontDoor"
 needs_interact = true
@@ -189,18 +222,18 @@ editor_description = "kat's front door."
 shape = SubResource("RectangleShape2D_5")
 
 [node name="Prompt" type="Label" parent="ApartmentDoor"]
-offset_left = -12.0
-offset_top = -40
-offset_right = 12.0
-offset_bottom = -26
-theme_override_font_sizes/font_size = 8
+offset_left = -20.0
+offset_top = -72
+offset_right = 20.0
+offset_bottom = -48
+theme_override_font_sizes/font_size = 16
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
 text = "E"
 horizontal_alignment = 1
 
 [node name="ArenaDoor" type="Area2D" parent="."]
-position = Vector2(301, 136)
-script = ExtResource("23_scene_exit")
+position = Vector2(602, 272)
+script = ExtResource("24_scene_exit")
 target_scene = "res://scenes/areas/arena.tscn"
 target_spawn = "Door"
 needs_interact = true
@@ -209,18 +242,18 @@ needs_interact = true
 shape = SubResource("RectangleShape2D_6")
 
 [node name="Prompt" type="Label" parent="ArenaDoor"]
-offset_left = -12.0
-offset_top = -40
-offset_right = 12.0
-offset_bottom = -26
-theme_override_font_sizes/font_size = 8
+offset_left = -20.0
+offset_top = -72
+offset_right = 20.0
+offset_bottom = -48
+theme_override_font_sizes/font_size = 16
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
 text = "E"
 horizontal_alignment = 1
 
 [node name="Manhole" type="Area2D" parent="."]
-position = Vector2(520, 140)
-script = ExtResource("23_scene_exit")
+position = Vector2(1040, 280)
+script = ExtResource("24_scene_exit")
 target_scene = "res://scenes/areas/sewer.tscn"
 target_spawn = "Ladder"
 needs_interact = true
@@ -230,11 +263,11 @@ editor_description = "Climb down into the mushroom sewer."
 shape = SubResource("RectangleShape2D_7")
 
 [node name="Prompt" type="Label" parent="Manhole"]
-offset_left = -12.0
-offset_top = -36
-offset_right = 12.0
-offset_bottom = -22
-theme_override_font_sizes/font_size = 8
+offset_left = -20.0
+offset_top = -64
+offset_right = 20.0
+offset_bottom = -40
+theme_override_font_sizes/font_size = 16
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
 text = "E"
 horizontal_alignment = 1
@@ -243,18 +276,18 @@ horizontal_alignment = 1
 editor_description = "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here."
 
 [node name="Left" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(16, 150)
+position = Vector2(32, 300)
 
 [node name="Right" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(624, 150)
+position = Vector2(1248, 300)
 
 [node name="ApartmentDoor" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(146, 150)
+position = Vector2(292, 300)
 
 [node name="ArenaDoor" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(301, 150)
+position = Vector2(602, 300)
 
 [node name="Manhole" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(520, 150)
+position = Vector2(1040, 300)
 
-[node name="HUD" parent="." instance=ExtResource("24_hud")]
+[node name="HUD" parent="." instance=ExtResource("25_hud")]

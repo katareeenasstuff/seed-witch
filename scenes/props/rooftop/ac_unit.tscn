@@ -8,7 +8,7 @@ editor_description = "The origin (cross) is the middle of the footprint on the f
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_ac_unit")
 centered = false
-offset = Vector2(-18, -22)
+offset = Vector2(-36, -44)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(0, -7.36, 14.72, 0, 0, 7.36, -14.72, 0)
+polygon = PackedVector2Array(0, -14.72, 29.44, 0, 0, 14.72, -29.44, 0)

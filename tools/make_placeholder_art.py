@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "art_gen"))
 import city  # noqa: E402
 import iso  # noqa: E402
 import sewer  # noqa: E402
+import witch  # noqa: E402
 from pix import TIMES, grade, new, paste, sky, with_emission  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "art")
@@ -32,7 +33,7 @@ def save(img, *parts):
 
 def city_scenes():
     for t in TIMES:
-        save(sky(320, 180, t, random.Random(2)), "backgrounds", "sky", "sky_%s.png" % t)
+        save(sky(640, 360, t, random.Random(2)), "backgrounds", "sky", "sky_%s.png" % t)
     for name in ["street", "overgrown", "alley", "rooftops", "factory"]:
         layers = getattr(city, "scene_" + name)(random.Random(sum(map(ord, name))))
         for layer, (base, emis, depth) in layers.items():
@@ -83,6 +84,7 @@ def rooftop():
 
 
 if __name__ == "__main__":
+    save(witch.sheet(), "player", "witch_placeholder.png")
     city_scenes()
     sewer_scene()
     rooftop()

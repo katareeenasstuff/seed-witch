@@ -11,8 +11,8 @@ extends Node2D
 
 ## The name shown in the corner of the screen (handy while building levels).
 @export var area_name := "Area"
-## Size of the area in pixels. 320 x 180 = exactly one screen (no scrolling).
-@export var area_size := Vector2(320, 180)
+## Size of the area in pixels. 640 x 360 = exactly one screen (no scrolling).
+@export var area_size := Vector2(640, 360)
 
 var player: Node2D
 

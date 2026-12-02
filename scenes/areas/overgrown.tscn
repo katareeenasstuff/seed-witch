@@ -26,25 +26,25 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="24_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
-size = Vector2(480, 40)
+size = Vector2(960, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
-size = Vector2(34, 380)
+size = Vector2(68, 760)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
-size = Vector2(84, 4)
+size = Vector2(168, 8)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4"]
 blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
-size = Vector2(8, 400)
+size = Vector2(16, 800)
 
 [node name="OvergrownLane" type="Node2D"]
 editor_description = "A street swallowed by plants. The balcony can be jumped onto."
 script = ExtResource("1_area")
 area_name = "Overgrown Lane"
-area_size = Vector2(480, 180)
+area_size = Vector2(960, 360)
 
 [node name="Background" type="Node2D" parent="."]
 editor_description = "Pictures behind everything. Each one has a version per time of day (see time_sprite.gd). Parallax2D layers scroll slower than the camera, so they look far away."
@@ -64,7 +64,7 @@ night = ExtResource("6_sky_night")
 
 [node name="Far" type="Parallax2D" parent="Background"]
 scroll_scale = Vector2(0.2, 0.2)
-repeat_size = Vector2(320, 0)
+repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Picture" type="Sprite2D" parent="Background/Far"]
@@ -79,7 +79,7 @@ night = ExtResource("10_far_night")
 
 [node name="Mid" type="Parallax2D" parent="Background"]
 scroll_scale = Vector2(0.5, 0.5)
-repeat_size = Vector2(480, 0)
+repeat_size = Vector2(960, 0)
 repeat_times = 3
 
 [node name="Picture" type="Sprite2D" parent="Background/Mid"]
@@ -107,32 +107,32 @@ evening = ExtResource("18_near_evening")
 night = ExtResource("19_near_night")
 
 [node name="Ground" type="StaticBody2D" parent="World"]
-position = Vector2(240, 170)
+position = Vector2(480, 340)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
 shape = SubResource("RectangleShape2D_1")
 
 [node name="VineWall" type="StaticBody2D" parent="World"]
-position = Vector2(-3, -10)
+position = Vector2(-6, -20)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/VineWall"]
 shape = SubResource("RectangleShape2D_2")
 
 [node name="Balcony" type="StaticBody2D" parent="World"]
-position = Vector2(240, 114)
+position = Vector2(480, 228)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Balcony"]
 shape = SubResource("RectangleShape2D_3")
 one_way_collision = true
 
 [node name="Player" parent="World" instance=ExtResource("20_player")]
-position = Vector2(440, 150)
+position = Vector2(880, 300)
 
 [node name="Glows" type="Node2D" parent="."]
 
 [node name="Shop1" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_4")
-position = Vector2(130, 132)
+position = Vector2(248, 276)
 texture = ExtResource("21_glow")
 script = ExtResource("22_night_glow")
 glow_color = Color(1, 0.85, 0.55, 0.45)
@@ -140,14 +140,14 @@ scale = Vector2(1.4, 1.4)
 
 [node name="Shop2" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_4")
-position = Vector2(345, 132)
+position = Vector2(678, 276)
 texture = ExtResource("21_glow")
 script = ExtResource("22_night_glow")
 glow_color = Color(1, 0.85, 0.55, 0.45)
 scale = Vector2(1.4, 1.4)
 
 [node name="RightExit" type="Area2D" parent="."]
-position = Vector2(484, 90)
+position = Vector2(968, 180)
 script = ExtResource("23_scene_exit")
 target_scene = "res://scenes/areas/street.tscn"
 target_spawn = "Left"
@@ -159,6 +159,6 @@ shape = SubResource("RectangleShape2D_5")
 editor_description = "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here."
 
 [node name="Right" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(464, 150)
+position = Vector2(928, 300)
 
 [node name="HUD" parent="." instance=ExtResource("24_hud")]

@@ -22,59 +22,59 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="20_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
-size = Vector2(320, 40)
+size = Vector2(640, 80)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_2"]
-a = Vector2(60, 520)
-b = Vector2(190, 430)
+a = Vector2(120, 1040)
+b = Vector2(380, 860)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_3"]
-a = Vector2(296, 422)
-b = Vector2(166, 320)
+a = Vector2(592, 844)
+b = Vector2(332, 640)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_4"]
-a = Vector2(24, 312)
-b = Vector2(154, 210)
+a = Vector2(48, 624)
+b = Vector2(308, 420)
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_5"]
-a = Vector2(296, 202)
-b = Vector2(166, 100)
+a = Vector2(592, 404)
+b = Vector2(332, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
-size = Vector2(110, 3)
+size = Vector2(220, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
-size = Vector2(140, 3)
+size = Vector2(280, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
-size = Vector2(140, 3)
+size = Vector2(280, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_9"]
-size = Vector2(180, 3)
+size = Vector2(360, 6)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
-size = Vector2(20, 330)
+size = Vector2(40, 660)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_11"]
-size = Vector2(20, 550)
+size = Vector2(40, 1100)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_12"]
 blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13"]
-size = Vector2(8, 80)
+size = Vector2(16, 160)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_14"]
-size = Vector2(8, 80)
+size = Vector2(16, 160)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_15"]
-size = Vector2(8, 80)
+size = Vector2(16, 160)
 
 [node name="FireEscapeAlley" type="Node2D"]
 editor_description = "A tall alley. Walk up the zig-zag fire escape (jump onto each new flight) to reach the rooftops."
 script = ExtResource("1_area")
 area_name = "Fire Escape Alley"
-area_size = Vector2(320, 540)
+area_size = Vector2(640, 1080)
 
 [node name="Background" type="Node2D" parent="."]
 editor_description = "Pictures behind everything. Each one has a version per time of day (see time_sprite.gd). Parallax2D layers scroll slower than the camera, so they look far away."
@@ -94,7 +94,7 @@ night = ExtResource("6_sky_night")
 
 [node name="Far" type="Parallax2D" parent="Background"]
 scroll_scale = Vector2(0.2, 0)
-repeat_size = Vector2(320, 0)
+repeat_size = Vector2(640, 0)
 repeat_times = 3
 
 [node name="Picture" type="Sprite2D" parent="Background/Far"]
@@ -122,7 +122,7 @@ evening = ExtResource("14_near_evening")
 night = ExtResource("15_near_night")
 
 [node name="Ground" type="StaticBody2D" parent="World"]
-position = Vector2(160, 540)
+position = Vector2(320, 1080)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
 shape = SubResource("RectangleShape2D_1")
@@ -152,84 +152,84 @@ shape = SubResource("SegmentShape2D_5")
 one_way_collision = true
 
 [node name="Landing1" type="StaticBody2D" parent="World"]
-position = Vector2(245, 431.5)
+position = Vector2(490, 863)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Landing1"]
 shape = SubResource("RectangleShape2D_6")
 one_way_collision = true
 
 [node name="Landing2" type="StaticBody2D" parent="World"]
-position = Vector2(90, 321.5)
+position = Vector2(180, 643)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Landing2"]
 shape = SubResource("RectangleShape2D_7")
 one_way_collision = true
 
 [node name="Landing3" type="StaticBody2D" parent="World"]
-position = Vector2(230, 211.5)
+position = Vector2(460, 423)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Landing3"]
 shape = SubResource("RectangleShape2D_8")
 one_way_collision = true
 
 [node name="Landing4" type="StaticBody2D" parent="World"]
-position = Vector2(70, 101.5)
+position = Vector2(140, 203)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Landing4"]
 shape = SubResource("RectangleShape2D_9")
 one_way_collision = true
 
 [node name="LeftWall" type="StaticBody2D" parent="World"]
-position = Vector2(-10, 275)
+position = Vector2(-20, 550)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
 shape = SubResource("RectangleShape2D_10")
 
 [node name="RightWall" type="StaticBody2D" parent="World"]
-position = Vector2(330, 175)
+position = Vector2(660, 350)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
 shape = SubResource("RectangleShape2D_11")
 
 [node name="Player" parent="World" instance=ExtResource("16_player")]
-position = Vector2(16, 520)
+position = Vector2(32, 1040)
 
 [node name="Glows" type="Node2D" parent="."]
 
 [node name="DoorLight1" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_12")
-position = Vector2(229, 412)
+position = Vector2(456, 794)
 texture = ExtResource("17_glow")
 script = ExtResource("18_night_glow")
 glow_color = Color(1, 0.85, 0.55, 0.45)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.5, 0.5)
 
 [node name="DoorLight2" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_12")
-position = Vector2(89, 302)
+position = Vector2(176, 574)
 texture = ExtResource("17_glow")
 script = ExtResource("18_night_glow")
 glow_color = Color(1, 0.85, 0.55, 0.45)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.5, 0.5)
 
 [node name="DoorLight3" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_12")
-position = Vector2(229, 192)
+position = Vector2(456, 354)
 texture = ExtResource("17_glow")
 script = ExtResource("18_night_glow")
 glow_color = Color(1, 0.85, 0.55, 0.45)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.5, 0.5)
 
 [node name="DoorLight4" type="Sprite2D" parent="Glows"]
 material = SubResource("CanvasItemMaterial_12")
-position = Vector2(89, 82)
+position = Vector2(176, 134)
 texture = ExtResource("17_glow")
 script = ExtResource("18_night_glow")
 glow_color = Color(1, 0.85, 0.55, 0.45)
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.5, 0.5)
 
 [node name="LeftExit" type="Area2D" parent="."]
-position = Vector2(-4, 490)
+position = Vector2(-8, 980)
 script = ExtResource("19_scene_exit")
 target_scene = "res://scenes/areas/street.tscn"
 target_spawn = "Right"
@@ -238,7 +238,7 @@ target_spawn = "Right"
 shape = SubResource("RectangleShape2D_13")
 
 [node name="RightExit" type="Area2D" parent="."]
-position = Vector2(324, 490)
+position = Vector2(648, 980)
 script = ExtResource("19_scene_exit")
 target_scene = "res://scenes/areas/factory.tscn"
 target_spawn = "Left"
@@ -247,7 +247,7 @@ target_spawn = "Left"
 shape = SubResource("RectangleShape2D_14")
 
 [node name="TopExit" type="Area2D" parent="."]
-position = Vector2(-4, 70)
+position = Vector2(-8, 140)
 script = ExtResource("19_scene_exit")
 target_scene = "res://scenes/areas/rooftops.tscn"
 target_spawn = "Left"
@@ -260,12 +260,12 @@ shape = SubResource("RectangleShape2D_15")
 editor_description = "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here."
 
 [node name="Left" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(16, 520)
+position = Vector2(32, 1040)
 
 [node name="Right" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(304, 520)
+position = Vector2(608, 1040)
 
 [node name="Top" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(16, 100)
+position = Vector2(32, 200)
 
 [node name="HUD" parent="." instance=ExtResource("20_hud")]

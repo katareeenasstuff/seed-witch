@@ -13,14 +13,14 @@ editor_description = "The origin (cross) is the middle of the footprint on the f
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_greenhouse")
 centered = false
-offset = Vector2(-58, -88)
+offset = Vector2(-116, -176)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(-7.36, -25.76, 51.52, 3.68, 7.36, 25.76, -51.52, -3.68)
+polygon = PackedVector2Array(-14.72, -51.52, 103.04, 7.36, 14.72, 51.52, -103.04, -7.36)
 
 [node name="InsideGlow" type="Sprite2D" parent="."]
 material = SubResource("CanvasItemMaterial_1")
-position = Vector2(-4, -18)
+position = Vector2(-8, -36)
 texture = ExtResource("2_glow")
 script = ExtResource("3_night_glow")
 glow_color = Color(0.7, 1, 0.6, 0.35)

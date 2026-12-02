@@ -4,8 +4,8 @@
 [ext_resource type="SpriteFrames" path="res://art/player/witch_frames.tres" id="2_frames"]
 
 [sub_resource type="CapsuleShape2D" id="feet_shape"]
-radius = 3.0
-height = 12.0
+radius = 6.0
+height = 24.0
 
 [node name="IsoPlayer" type="CharacterBody2D"]
 editor_description = "The witch for isometric places. Her position is her feet, which is what the y-sorting uses."
@@ -14,10 +14,10 @@ script = ExtResource("1_script")
 
 [node name="Shadow" type="Polygon2D" parent="."]
 color = Color(0, 0, 0, 0.25)
-polygon = PackedVector2Array(-6, 0, -4, -2, 0, -3, 4, -2, 6, 0, 4, 2, 0, 3, -4, 2)
+polygon = PackedVector2Array(-14, 0, -10, -4, 0, -6, 10, -4, 14, 0, 10, 4, 0, 6, -10, 4)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -11)
+position = Vector2(0, -38)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 autoplay = "idle"
