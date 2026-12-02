@@ -1,0 +1,282 @@
+{
+ "greenhouse": {
+  "anchor": [
+   116,
+   176
+  ],
+  "footprint": [
+   4,
+   3
+  ],
+  "size": [
+   232,
+   236
+  ]
+ },
+ "stair_hut": {
+  "anchor": [
+   100,
+   164
+  ],
+  "footprint": [
+   3,
+   3
+  ],
+  "size": [
+   200,
+   216
+  ]
+ },
+ "water_tank": {
+  "anchor": [
+   48,
+   124
+  ],
+  "footprint": [
+   2,
+   2
+  ],
+  "size": [
+   96,
+   144
+  ]
+ },
+ "planter_1x3": {
+  "anchor": [
+   68,
+   78
+  ],
+  "footprint": [
+   1,
+   3
+  ],
+  "size": [
+   136,
+   114
+  ]
+ },
+ "planter_3x1": {
+  "anchor": [
+   68,
+   78
+  ],
+  "footprint": [
+   3,
+   1
+  ],
+  "size": [
+   136,
+   114
+  ]
+ },
+ "shed": {
+  "anchor": [
+   68,
+   118
+  ],
+  "footprint": [
+   2,
+   2
+  ],
+  "size": [
+   136,
+   154
+  ]
+ },
+ "bench": {
+  "anchor": [
+   52,
+   58
+  ],
+  "footprint": [
+   2,
+   1
+  ],
+  "size": [
+   104,
+   86
+  ]
+ },
+ "crates": {
+  "anchor": [
+   36,
+   54
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   72,
+   74
+  ]
+ },
+ "pot_tree": {
+  "anchor": [
+   30,
+   80
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   60,
+   88
+  ]
+ },
+ "pot_1": {
+  "anchor": [
+   16,
+   34
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   32,
+   40
+  ]
+ },
+ "pot_2": {
+  "anchor": [
+   16,
+   34
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   32,
+   40
+  ]
+ },
+ "pot_3": {
+  "anchor": [
+   16,
+   34
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   32,
+   40
+  ]
+ },
+ "lantern": {
+  "anchor": [
+   12,
+   64
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   24,
+   68
+  ]
+ },
+ "ac_unit": {
+  "anchor": [
+   36,
+   44
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   72,
+   64
+  ]
+ },
+ "birdbath": {
+  "anchor": [
+   24,
+   44
+  ],
+  "footprint": [
+   1,
+   1
+  ],
+  "size": [
+   48,
+   52
+  ]
+ },
+ "crop_sprout": {
+  "anchor": [
+   10,
+   16
+  ],
+  "footprint": [
+   0,
+   0
+  ],
+  "size": [
+   20,
+   18
+  ]
+ },
+ "crop_carrot": {
+  "anchor": [
+   12,
+   21
+  ],
+  "footprint": [
+   0,
+   0
+  ],
+  "size": [
+   24,
+   26
+  ]
+ },
+ "crop_cabbage": {
+  "anchor": [
+   14,
+   20
+  ],
+  "footprint": [
+   0,
+   0
+  ],
+  "size": [
+   28,
+   22
+  ]
+ },
+ "crop_sunflower": {
+  "anchor": [
+   12,
+   50
+  ],
+  "footprint": [
+   0,
+   0
+  ],
+  "size": [
+   24,
+   52
+  ]
+ },
+ "crop_flowers": {
+  "anchor": [
+   12,
+   18
+  ],
+  "footprint": [
+   0,
+   0
+  ],
+  "size": [
+   24,
+   20
+  ]
+ }
+}

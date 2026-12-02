@@ -4,9 +4,9 @@ extends CharacterBody2D
 ## Tweak the numbers below in the Inspector (click the Player node) to change
 ## how she feels to move. Distances are in game pixels.
 
-@export var walk_speed := 80.0
-@export var jump_velocity := -190.0
-@export var gravity := 600.0
+@export var walk_speed := 170.0
+@export var jump_velocity := -470.0
+@export var gravity := 1400.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 

@@ -1,0 +1,271 @@
+[gd_scene load_steps=36 format=3]
+
+[ext_resource type="Script" path="res://scripts/area.gd" id="1_area"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/sky/sky_midday.png" id="2_sky_midday"]
+[ext_resource type="Script" path="res://scripts/time_sprite.gd" id="3_time_sprite"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/sky/sky_morning.png" id="4_sky_morning"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/sky/sky_evening.png" id="5_sky_evening"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/sky/sky_night.png" id="6_sky_night"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/alley/far_midday.png" id="7_far_midday"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/alley/far_morning.png" id="8_far_morning"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/alley/far_evening.png" id="9_far_evening"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/alley/far_night.png" id="10_far_night"]
+[ext_resource type="Script" path="res://scripts/time_tint.gd" id="11_time_tint"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/alley/near_midday.png" id="12_near_midday"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/alley/near_morning.png" id="13_near_morning"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/alley/near_evening.png" id="14_near_evening"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/alley/near_night.png" id="15_near_night"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="16_player"]
+[ext_resource type="Texture2D" path="res://art/effects/glow.png" id="17_glow"]
+[ext_resource type="Script" path="res://scripts/night_glow.gd" id="18_night_glow"]
+[ext_resource type="Script" path="res://scripts/scene_exit.gd" id="19_scene_exit"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="20_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(640, 80)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_2"]
+a = Vector2(120, 1040)
+b = Vector2(380, 860)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_3"]
+a = Vector2(592, 844)
+b = Vector2(332, 640)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_4"]
+a = Vector2(48, 624)
+b = Vector2(308, 420)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_5"]
+a = Vector2(592, 404)
+b = Vector2(332, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(220, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
+size = Vector2(280, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8"]
+size = Vector2(280, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_9"]
+size = Vector2(360, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10"]
+size = Vector2(40, 660)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11"]
+size = Vector2(40, 1100)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_12"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13"]
+size = Vector2(16, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14"]
+size = Vector2(16, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15"]
+size = Vector2(16, 160)
+
+[node name="FireEscapeAlley" type="Node2D"]
+editor_description = "A tall alley. Walk up the zig-zag fire escape (jump onto each new flight) to reach the rooftops."
+script = ExtResource("1_area")
+area_name = "Fire Escape Alley"
+area_size = Vector2(640, 1080)
+
+[node name="Background" type="Node2D" parent="."]
+editor_description = "Pictures behind everything. Each one has a version per time of day (see time_sprite.gd). Parallax2D layers scroll slower than the camera, so they look far away."
+
+[node name="Sky" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0, 0)
+
+[node name="Picture" type="Sprite2D" parent="Background/Sky"]
+texture = ExtResource("2_sky_midday")
+centered = false
+position = Vector2(0, 0)
+script = ExtResource("3_time_sprite")
+morning = ExtResource("4_sky_morning")
+midday = ExtResource("2_sky_midday")
+evening = ExtResource("5_sky_evening")
+night = ExtResource("6_sky_night")
+
+[node name="Far" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.2, 0)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Picture" type="Sprite2D" parent="Background/Far"]
+texture = ExtResource("7_far_midday")
+centered = false
+position = Vector2(0, 0)
+script = ExtResource("3_time_sprite")
+morning = ExtResource("8_far_morning")
+midday = ExtResource("7_far_midday")
+evening = ExtResource("9_far_evening")
+night = ExtResource("10_far_night")
+
+[node name="World" type="Node2D" parent="."]
+editor_description = "Everything in here (the witch, props, ground) is tinted for the time of day by time_tint.gd."
+script = ExtResource("11_time_tint")
+
+[node name="Scenery" type="Sprite2D" parent="Background"]
+texture = ExtResource("12_near_midday")
+centered = false
+position = Vector2(0, 0)
+script = ExtResource("3_time_sprite")
+morning = ExtResource("13_near_morning")
+midday = ExtResource("12_near_midday")
+evening = ExtResource("14_near_evening")
+night = ExtResource("15_near_night")
+
+[node name="Ground" type="StaticBody2D" parent="World"]
+position = Vector2(320, 1080)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Stairs1" type="StaticBody2D" parent="World"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Stairs1"]
+shape = SubResource("SegmentShape2D_2")
+one_way_collision = true
+
+[node name="Stairs2" type="StaticBody2D" parent="World"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Stairs2"]
+shape = SubResource("SegmentShape2D_3")
+one_way_collision = true
+
+[node name="Stairs3" type="StaticBody2D" parent="World"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Stairs3"]
+shape = SubResource("SegmentShape2D_4")
+one_way_collision = true
+
+[node name="Stairs4" type="StaticBody2D" parent="World"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Stairs4"]
+shape = SubResource("SegmentShape2D_5")
+one_way_collision = true
+
+[node name="Landing1" type="StaticBody2D" parent="World"]
+position = Vector2(490, 863)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Landing1"]
+shape = SubResource("RectangleShape2D_6")
+one_way_collision = true
+
+[node name="Landing2" type="StaticBody2D" parent="World"]
+position = Vector2(180, 643)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Landing2"]
+shape = SubResource("RectangleShape2D_7")
+one_way_collision = true
+
+[node name="Landing3" type="StaticBody2D" parent="World"]
+position = Vector2(460, 423)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Landing3"]
+shape = SubResource("RectangleShape2D_8")
+one_way_collision = true
+
+[node name="Landing4" type="StaticBody2D" parent="World"]
+position = Vector2(140, 203)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Landing4"]
+shape = SubResource("RectangleShape2D_9")
+one_way_collision = true
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-20, 550)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_10")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(660, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_11")
+
+[node name="Player" parent="World" instance=ExtResource("16_player")]
+position = Vector2(32, 1040)
+
+[node name="Glows" type="Node2D" parent="."]
+
+[node name="DoorLight1" type="Sprite2D" parent="Glows"]
+material = SubResource("CanvasItemMaterial_12")
+position = Vector2(456, 794)
+texture = ExtResource("17_glow")
+script = ExtResource("18_night_glow")
+glow_color = Color(1, 0.85, 0.55, 0.45)
+scale = Vector2(0.5, 0.5)
+
+[node name="DoorLight2" type="Sprite2D" parent="Glows"]
+material = SubResource("CanvasItemMaterial_12")
+position = Vector2(176, 574)
+texture = ExtResource("17_glow")
+script = ExtResource("18_night_glow")
+glow_color = Color(1, 0.85, 0.55, 0.45)
+scale = Vector2(0.5, 0.5)
+
+[node name="DoorLight3" type="Sprite2D" parent="Glows"]
+material = SubResource("CanvasItemMaterial_12")
+position = Vector2(456, 354)
+texture = ExtResource("17_glow")
+script = ExtResource("18_night_glow")
+glow_color = Color(1, 0.85, 0.55, 0.45)
+scale = Vector2(0.5, 0.5)
+
+[node name="DoorLight4" type="Sprite2D" parent="Glows"]
+material = SubResource("CanvasItemMaterial_12")
+position = Vector2(176, 134)
+texture = ExtResource("17_glow")
+script = ExtResource("18_night_glow")
+glow_color = Color(1, 0.85, 0.55, 0.45)
+scale = Vector2(0.5, 0.5)
+
+[node name="LeftExit" type="Area2D" parent="."]
+position = Vector2(-8, 980)
+script = ExtResource("19_scene_exit")
+target_scene = "res://scenes/areas/street.tscn"
+target_spawn = "Right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftExit"]
+shape = SubResource("RectangleShape2D_13")
+
+[node name="RightExit" type="Area2D" parent="."]
+position = Vector2(648, 980)
+script = ExtResource("19_scene_exit")
+target_scene = "res://scenes/areas/factory.tscn"
+target_spawn = "Left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightExit"]
+shape = SubResource("RectangleShape2D_14")
+
+[node name="TopExit" type="Area2D" parent="."]
+position = Vector2(-8, 140)
+script = ExtResource("19_scene_exit")
+target_scene = "res://scenes/areas/rooftops.tscn"
+target_spawn = "Left"
+editor_description = "Off the top landing to the rooftops."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopExit"]
+shape = SubResource("RectangleShape2D_15")
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+editor_description = "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here."
+
+[node name="Left" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(32, 1040)
+
+[node name="Right" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(608, 1040)
+
+[node name="Top" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(32, 200)
+
+[node name="HUD" parent="." instance=ExtResource("20_hud")]

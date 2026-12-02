@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://art/rooftop/props/birdbath.png" id="1_birdbath"]
+
+[node name="Birdbath" type="StaticBody2D"]
+editor_description = "The origin (cross) is the middle of the footprint on the floor; that is what y-sorting uses."
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_birdbath")
+centered = false
+offset = Vector2(-24, -44)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, -11.2, 22.4, 0, 0, 11.2, -22.4, 0)

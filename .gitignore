@@ -11,3 +11,7 @@
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Screenshots made by tests/screenshots.gd
+/screenshots/
+__pycache__/

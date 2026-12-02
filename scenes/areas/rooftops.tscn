@@ -1,0 +1,158 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/area.gd" id="1_area"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/sky/sky_midday.png" id="2_sky_midday"]
+[ext_resource type="Script" path="res://scripts/time_sprite.gd" id="3_time_sprite"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/sky/sky_morning.png" id="4_sky_morning"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/sky/sky_evening.png" id="5_sky_evening"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/sky/sky_night.png" id="6_sky_night"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/far_midday.png" id="7_far_midday"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/far_morning.png" id="8_far_morning"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/far_evening.png" id="9_far_evening"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/far_night.png" id="10_far_night"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/mid_midday.png" id="11_mid_midday"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/mid_morning.png" id="12_mid_morning"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/mid_evening.png" id="13_mid_evening"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/mid_night.png" id="14_mid_night"]
+[ext_resource type="Script" path="res://scripts/time_tint.gd" id="15_time_tint"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/near_midday.png" id="16_near_midday"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/near_morning.png" id="17_near_morning"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/near_evening.png" id="18_near_evening"]
+[ext_resource type="Texture2D" path="res://art/backgrounds/rooftops/near_night.png" id="19_near_night"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="20_player"]
+[ext_resource type="Script" path="res://scripts/scene_exit.gd" id="21_scene_exit"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="22_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(300, 220)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(300, 256)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(240, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(440, 244)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(40, 760)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(16, 240)
+
+[node name="Rooftops" type="Node2D"]
+editor_description = "Hop across the roofs. Water tanks, plants and a vine-covered shelter."
+script = ExtResource("1_area")
+area_name = "Rooftops"
+area_size = Vector2(1280, 360)
+
+[node name="Background" type="Node2D" parent="."]
+editor_description = "Pictures behind everything. Each one has a version per time of day (see time_sprite.gd). Parallax2D layers scroll slower than the camera, so they look far away."
+
+[node name="Sky" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0, 0)
+
+[node name="Picture" type="Sprite2D" parent="Background/Sky"]
+texture = ExtResource("2_sky_midday")
+centered = false
+position = Vector2(0, 0)
+script = ExtResource("3_time_sprite")
+morning = ExtResource("4_sky_morning")
+midday = ExtResource("2_sky_midday")
+evening = ExtResource("5_sky_evening")
+night = ExtResource("6_sky_night")
+
+[node name="Far" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(640, 0)
+repeat_times = 3
+
+[node name="Picture" type="Sprite2D" parent="Background/Far"]
+texture = ExtResource("7_far_midday")
+centered = false
+position = Vector2(0, 0)
+script = ExtResource("3_time_sprite")
+morning = ExtResource("8_far_morning")
+midday = ExtResource("7_far_midday")
+evening = ExtResource("9_far_evening")
+night = ExtResource("10_far_night")
+
+[node name="Mid" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(960, 0)
+repeat_times = 3
+
+[node name="Picture" type="Sprite2D" parent="Background/Mid"]
+texture = ExtResource("11_mid_midday")
+centered = false
+position = Vector2(0, 0)
+script = ExtResource("3_time_sprite")
+morning = ExtResource("12_mid_morning")
+midday = ExtResource("11_mid_midday")
+evening = ExtResource("13_mid_evening")
+night = ExtResource("14_mid_night")
+
+[node name="World" type="Node2D" parent="."]
+editor_description = "Everything in here (the witch, props, ground) is tinted for the time of day by time_tint.gd."
+script = ExtResource("15_time_tint")
+
+[node name="Scenery" type="Sprite2D" parent="Background"]
+texture = ExtResource("16_near_midday")
+centered = false
+position = Vector2(0, 0)
+script = ExtResource("3_time_sprite")
+morning = ExtResource("17_near_morning")
+midday = ExtResource("16_near_midday")
+evening = ExtResource("18_near_evening")
+night = ExtResource("19_near_night")
+
+[node name="Roof1" type="StaticBody2D" parent="World"]
+position = Vector2(150, 370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Roof1"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Roof2" type="StaticBody2D" parent="World"]
+position = Vector2(450, 352)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Roof2"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Roof3" type="StaticBody2D" parent="World"]
+position = Vector2(720, 376)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Roof3"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Roof4" type="StaticBody2D" parent="World"]
+position = Vector2(1060, 358)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Roof4"]
+shape = SubResource("RectangleShape2D_4")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1300, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_5")
+
+[node name="Player" parent="World" instance=ExtResource("20_player")]
+position = Vector2(32, 260)
+
+[node name="LeftExit" type="Area2D" parent="."]
+position = Vector2(-8, 180)
+script = ExtResource("21_scene_exit")
+target_scene = "res://scenes/areas/alley.tscn"
+target_spawn = "Top"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftExit"]
+shape = SubResource("RectangleShape2D_6")
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+editor_description = "Where the witch appears when arriving. Names must match target_spawn on the exits that lead here."
+
+[node name="Left" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(32, 260)
+
+[node name="HUD" parent="." instance=ExtResource("22_hud")]
